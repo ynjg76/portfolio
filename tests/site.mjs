@@ -22,9 +22,6 @@ try {
     "/research/collision-prediction",
     "/research/embodied-ai",
     "/engineering/monte-carlo-localization",
-    "/engineering/odometry-wheel",
-    "/engineering/pneumatic-claw",
-    "/engineering/vex-robot",
     "/about",
     "/experience",
     "/contact",
@@ -66,10 +63,16 @@ try {
   await page.reload();
   assert(await page.locator("html.dark").count());
   await page.goto(origin + "/engineering");
-  await button("Algorithms").click();
   assert.equal(await page.locator(".feed a").count(), 1);
-  await button("All").click();
-  assert.equal(await page.locator(".feed a").count(), 4);
+  assert.match(
+    await page.locator(".feed a").innerText(),
+    /Monte Carlo Localization/,
+  );
+  assert.equal(await page.locator(".honors li").count(), 3);
+  assert.match(
+    await page.locator(".honors").innerText(),
+    /World Championship Qualifier/,
+  );
   await page.setViewportSize({ width: 1280, height: 900 });
 
   await page.goto(origin);
@@ -129,7 +132,7 @@ try {
   console.log(errors);
   assert.equal(errors.length, 0);
   assert.equal((await page.goto(origin + "/missing-page")).status(), 404);
-  console.log("78 layouts and interaction checks passed");
+  console.log("60 layouts and interaction checks passed");
 } finally {
   await b.close();
 }

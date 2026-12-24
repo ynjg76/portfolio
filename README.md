@@ -33,7 +33,7 @@ In a second terminal run the browser tests with an installed Chromium binary.
 CHROME_PATH=/usr/bin/chromium npm run test:site
 ```
 
-Alternatively install Playwright Chromium with npx playwright install chromium and omit CHROME_PATH. TEST_URL overrides the local origin. Set SCREENSHOTS to a directory to save captures. The tests check 13 pages at six viewport widths and exercise navigation, theme persistence, filters, automatic animation, reduced motion and the missing-page response.
+Alternatively install Playwright Chromium with npx playwright install chromium and omit CHROME_PATH. TEST_URL overrides the local origin. Set SCREENSHOTS to a directory to save captures. The tests check 10 pages at six viewport widths and exercise navigation, theme persistence, engineering honors, automatic animation, reduced motion and the missing-page response.
 
 ## Editing
 

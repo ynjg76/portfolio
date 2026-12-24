@@ -32,7 +32,7 @@ const archives = {
   ],
   engineering: [
     "Engineering",
-    "Mechanical systems, autonomous robots, and the software that makes them move.",
+    "I design mechanisms and write autonomous code for VEX competition robots.",
   ],
 };
 export function archiveMeta(area: Project["area"]) {
@@ -44,10 +44,20 @@ export function Archive({ area }: { area: Project["area"] }) {
   return (
     <>
       <Heading title={title} sub={sub} />
-      <Feed
-        items={projects.filter((p) => p.area === area)}
-        filters={area === "engineering"}
-      />
+      <Feed items={projects.filter((p) => p.area === area)}>
+        {area === "engineering" && (
+          <section className="honors">
+            <h2>
+              VEX Robotics <span>2026</span>
+            </h2>
+            <ul>
+              <li>Mississippi State Tournament Champion</li>
+              <li>SCORE Showdown Skills Champion</li>
+              <li>World Championship Qualifier</li>
+            </ul>
+          </section>
+        )}
+      </Feed>
     </>
   );
 }
@@ -79,7 +89,6 @@ export function Figure({
   short?: string;
 }) {
   const figures: Record<string, ReactNode> = {
-    "odometry-wheel": <Wheel />,
     "embodied-ai": <Architecture />,
   };
   return (
