@@ -63,11 +63,101 @@ try {
           width,
         );
       }
+      // Reproduce a mobile address bar changing the viewport during takeoff.
+      const move = async (delta) =>
+        page.evaluate(
+          (d) => window.scrollBy({ top: d, behavior: "instant" }),
+          delta,
+        );
+      const airborne = page.locator('.sprout[data-phase="jump"]');
+      await move(75);
+      await airborne.waitFor({ timeout: 1800 });
+      await page.setViewportSize({ width, height: 770 });
+      await page.evaluate(
+        () =>
+          new Promise((resolve) =>
+            requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+          ),
+      );
+      assert.equal(await buddy.getAttribute("data-phase"), "jump");
+      await move(-75);
+      await walk.waitFor({ timeout: 2000 });
+      const onLine = async (selector) =>
+        page.waitForFunction(
+          (selector) => {
+            const pet = document.querySelector('.sprout[data-phase="walk"]');
+            if (!pet) return false;
+            const rect = pet.getBoundingClientRect();
+            return (
+              rect.x >= 0 &&
+              rect.right <= innerWidth &&
+              rect.top >=
+                document.querySelector("header").getBoundingClientRect()
+                  .bottom &&
+              rect.bottom <= innerHeight &&
+              Array.from(document.querySelectorAll(selector)).some(
+                (el) =>
+                  Math.abs(rect.bottom - el.getBoundingClientRect().bottom) < 2,
+              )
+            );
+          },
+          selector,
+          { timeout: 2400 },
+        );
+      await onLine(".workHeading");
+      // Tiny trackpad movements should leave it walking until they accumulate.
+      await move(6);
+      await page.waitForTimeout(60);
+      assert.equal(await buddy.getAttribute("data-phase"), "walk");
+      for (let i = 0; i < 5; i++) {
+        await move(6);
+        await page.waitForTimeout(25);
+      }
+      await airborne.waitFor({ timeout: 1500 });
+      await onLine(".showcase .entry");
+      await move(1400);
+      await onLine(".showcase .entry");
+      await move(-3000);
+      await onLine(".workHeading");
+      assert.equal(
+        await buddy.evaluate((el) => getComputedStyle(el).pointerEvents),
+        "none",
+      );
       await page.emulateMedia({ reducedMotion: "reduce" });
       await buddy.waitFor({ state: "hidden" });
+      const study = new URL("research/embodied-ai/", page.url());
+      await page.goto(study.href);
+      await page.emulateMedia({ reducedMotion: "no-preference" });
+      await page.evaluate(() => document.fonts.ready);
+      await page
+        .locator(".study .prose section")
+        .first()
+        .evaluate((el) =>
+          window.scrollBy({
+            top: el.getBoundingClientRect().top - 170,
+            behavior: "instant",
+          }),
+        );
+      await page.waitForTimeout(1000);
+      await page.waitForFunction(
+        () => {
+          const pet = document.querySelector('.sprout[data-phase="walk"]');
+          if (!pet) return false;
+          const feet = pet.getBoundingClientRect().bottom;
+          return (
+            feet > 80 &&
+            feet < innerHeight &&
+            Array.from(document.querySelectorAll(".study .prose section")).some(
+              (el) => Math.abs(el.getBoundingClientRect().top - feet) < 2,
+            )
+          );
+        },
+        null,
+        { timeout: 2500 },
+      );
       console.log(
         width,
-        "header spacing, walking, down/up scroll jumps, landings and reduced motion passed",
+        "walking, resizing, reversals, slow scroll, fast swipes and reduced motion passed",
       );
     }),
   );
