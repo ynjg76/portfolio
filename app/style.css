@@ -787,12 +787,12 @@ footer small {
 .sprout {
   visibility: hidden;
   position: fixed;
-  fill: #a4dd25;
+
   top: 0;
   left: 0;
-  width: 40px;
-  height: 22px;
-  margin: -22px 0 0 -20px;
+  width: 48px;
+  height: 40px;
+  margin: -40px 0 0 -24px;
   pointer-events: none;
   z-index: 2;
 }
@@ -803,9 +803,9 @@ footer small {
 }
 @media (max-width: 960px) {
   .sprout {
-    width: 30px;
-    height: 17px;
-    margin: -17px 0 0 -15px;
+    width: 36px;
+    height: 30px;
+    margin: -30px 0 0 -18px;
   }
 }
 .study .prose section {
@@ -817,23 +817,27 @@ footer small {
   }
 }
 
-.sprout .arms,
 .sprout .eyes {
+  transform-box: fill-box;
   transform-origin: center;
 }
-
 .sprout .grip,
 .sprout[data-phase="slide"] .normal {
   display: none;
 }
 .sprout[data-phase="slide"] .grip {
-  display: block;
+  display: inline;
 }
-.sprout[data-phase="slide"] .eyes {
-  transform: translate(2px, -1px);
+.sprout:is([data-phase="leap"], [data-phase="return"]) .nearArm {
+  transform-origin: 11px 31px;
+  transform: translateY(-3px) rotate(78deg);
 }
-.sprout:is([data-phase="leap"], [data-phase="return"]) .arms {
-  transform: scaleY(-1);
+.sprout:is([data-phase="leap"], [data-phase="return"]) .farArm {
+  transform-origin: 40px 31px;
+  transform: translateY(-3px) rotate(-85deg);
+}
+.sprout:is([data-phase="leap"], [data-phase="return"]) .feet {
+  transform: translateY(-2px);
 }
 .sprout .dust {
   position: absolute;
@@ -841,7 +845,7 @@ footer small {
   right: 0;
   width: 4px;
   height: 4px;
-  background: #90bd2a;
+  background: #6475ed;
   opacity: 0;
 }
 .sprout[data-phase="slide"] .dust {

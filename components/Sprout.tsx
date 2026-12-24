@@ -1,4 +1,5 @@
 "use client";
+import Voxel from "./Voxel";
 import { useEffect, useRef } from "react";
 
 type Point = { x: number; y: number };
@@ -114,7 +115,7 @@ export default function Sprout() {
               { duration: 180 },
             );
             buddy
-              .querySelector(".eyes")!
+              .querySelector(".normal .eyes")!
               .animate(
                 [
                   { transform: "scaleY(1)" },
@@ -203,20 +204,7 @@ export default function Sprout() {
       <span className="dust" />
       <span className="dust" />
       <span className="dust" />
-      <svg viewBox="-3 0 20 11" shapeRendering="crispEdges">
-        <g className="normal">
-          <path d="M4 0H10V1H12V3H13V5H14V9H12V11H9V9H5V11H2V9H0V5H1V3H2V1H4Z" />
-          <path
-            className="arms"
-            d="M0 5H-2V6H-3V8H-1V7H0ZM14 5H16V6H17V8H15V7H14Z"
-          />
-        </g>
-        <g className="grip">
-          <path d="M6 0H12V1H14V2H17V4H13V7H15V8H17V10H13V9H8V11H5V9H3V8H1V6H2V3H4V1H6Z" />
-          <path d="M8 6H17V8H8Z" />
-        </g>
-        <path className="eyes" fill="#17280d" d="M3 4H5V7H3ZM9 4H11V7H9Z" />
-      </svg>
+      <Voxel />
     </div>
   );
 }

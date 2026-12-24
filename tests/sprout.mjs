@@ -32,11 +32,29 @@ try {
     assert.ok(Math.abs((await buddy.boundingBox()).y + 95 - start.y) < 3);
     await scroll(start.y - 65);
     // Read the position in the same frame as the slide phase.
-    const first = await page.waitForFunction(() => {
-      const el = document.querySelector('.sprout[data-phase="slide"]');
-      return el?.getBoundingClientRect().toJSON();
-    }, null, { timeout: 3000 }).then((handle) => handle.jsonValue());
+    const first = await page
+      .waitForFunction(
+        () => {
+          const el = document.querySelector('.sprout[data-phase="slide"]');
+          if (!el) return false;
+          const contacts = Array.from(
+            el.querySelectorAll("[data-contact]"),
+            (limb) => limb.getBoundingClientRect().toJSON(),
+          );
+          return { ...el.getBoundingClientRect().toJSON(), contacts };
+        },
+        null,
+        { timeout: 3000 },
+      )
+      .then((handle) => handle.jsonValue());
     assert.ok(Math.abs(first.x + first.width - width) < 2);
+    assert.equal(first.contacts.length, 4);
+    let previousBottom = 0;
+    for (const limb of first.contacts.sort((a, b) => a.top - b.top)) {
+      assert.ok(Math.abs(limb.right - width) < 1);
+      assert.ok(limb.top > previousBottom && limb.height > 0);
+      previousBottom = limb.bottom;
+    }
     for (let i = 1; i <= 6; i++) await scroll(start.y - 65 + i * 32);
     const last = await buddy.boundingBox();
     assert.equal(await phase(), "slide");
