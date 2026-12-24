@@ -59,4 +59,4 @@ Normal builds use the included video files. To regenerate them from source with 
 CHROME_PATH=/usr/bin/chromium node scenes/render.mjs orbit collision-prediction monte-carlo-localization
 ```
 
-The flat indigo sprite jumps between visible dividers and hops in place when only one is visible. Reduced motion hides it. Use `CHROME_PATH=/usr/bin/chromium TEST_URL=http://127.0.0.1:3200/ node tests/sprout.mjs` to check this behavior.
+The flat indigo sprite walks along dividers and jumps to the next visible divider in the scroll direction. Reduced motion hides it. Use `CHROME_PATH=/usr/bin/chromium TEST_URL=http://127.0.0.1:3200/ node tests/sprout.mjs` to check this behavior.

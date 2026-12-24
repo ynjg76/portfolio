@@ -786,8 +786,10 @@ footer small {
 }
 .sprout {
   visibility: hidden;
-  position: absolute;
-  right: 12px;
+  position: fixed;
+  left: 0;
+  top: 0;
+  margin-top: -24px;
   width: 36px;
   height: 24px;
   pointer-events: none;
@@ -802,6 +804,7 @@ footer small {
   .sprout {
     width: 27px;
     height: 18px;
+    margin-top: -18px;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -827,18 +830,33 @@ footer small {
 .sprout[data-phase="jump"] .feet {
   transform: translateY(-1px);
 }
-.sprout[data-phase="land"] svg {
-  animation: settle 0.22s ease-out;
+.sprout .eyes {
+  transform: translateX(calc(var(--face) * 0.5px));
 }
-@keyframes settle {
-  0% {
-    transform: scale(1.14, 0.74);
-  }
-  58% {
-    transform: scale(0.96, 1.06);
-  }
+.sprout[data-phase="walk"] .feet path {
+  animation: step-foot 0.52s linear infinite;
+}
+.sprout[data-phase="walk"] .feet path:nth-child(2) {
+  animation-delay: -0.26s;
+}
+.sprout[data-phase="walk"] .arms {
+  animation: arm-bob 0.26s ease-in-out infinite;
+}
+@keyframes step-foot {
+  0%,
   100% {
-    transform: scale(1);
+    transform: translateX(calc(2px * var(--face)));
+  }
+  50% {
+    transform: translateX(calc(-2px * var(--face)));
+  }
+  75% {
+    transform: translateY(-1.5px);
+  }
+}
+@keyframes arm-bob {
+  50% {
+    transform: translateY(-1px);
   }
 }
 .contactLink {

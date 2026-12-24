@@ -35,14 +35,13 @@ export function Nav() {
       }}
     >
       <div className="wrap bar">
-        <a href={sitePath("/")} className="brand">
+        <a href={sitePath("/")} className="brand" aria-label="Yoon Jang home">
           <svg width="35" height="32" viewBox="0 0 36 32" aria-hidden>
             <path
               fill="currentColor"
               d="M0 3h7l5 10 6-10h7L15 19v10H9V19ZM28 3h6v17q0 10-10 10h-6v-6h6q4 0 4-4Z"
             />
           </svg>
-          Yoon Jang
         </a>
         <button
           className="menu"
