@@ -103,14 +103,12 @@ export default function Sprout() {
             x: box.width * 0.56,
             y: rows[0] - box.top,
           });
-        rows
-          .slice(1)
-          .forEach((y, i) =>
-            stops.push({
-              x: box.width * (i % 2 ? 0.24 : 0.76),
-              y: y - box.top,
-            }),
-          );
+        rows.slice(1).forEach((y, i) =>
+          stops.push({
+            x: box.width * (i % 2 ? 0.24 : 0.76),
+            y: y - box.top,
+          }),
+        );
       } else
         sections.forEach((el, i) => stops.push(point(el, i % 2 ? 0.83 : 0.16)));
       stops.push(point(document.querySelector("footer")!, 0.53));
@@ -134,19 +132,12 @@ export default function Sprout() {
   }, []);
   return (
     <div className="sprout" ref={ref} aria-hidden="true">
-      <svg viewBox="0 0 18 16" shapeRendering="crispEdges">
+      <svg viewBox="0 0 14 11" shapeRendering="crispEdges">
         <path
-          fill="#587e43"
-          d="M8 6V3H6V2H5V0H8V1H9V3H10V2H11V1H14V3H13V4H10V6Z"
+          fill="#44b6a5"
+          d="M4 0H10V1H12V3H13V5H14V9H12V11H9V9H5V11H2V9H0V5H1V3H2V1H4Z"
         />
-        <path
-          fill="#db532e"
-          d="M5 5H13V6H15V8H16V10H18V12H15V14H13V16H10V14H7V16H4V14H2V12H0V10H2V8H3V6H5Z"
-        />
-        <path fill="#ff7846" d="M5 5H13V6H15V8H16V12H14V13H4V12H2V8H3V6H5Z" />
-        <path fill="#ffa477" d="M5 6H8V7H5ZM4 7H5V8H4Z" />
-        <path className="eyes" fill="#2d211e" d="M5 8H7V11H5ZM11 8H13V11H11Z" />
-        <path fill="#ffb08b" d="M3 11H6V12H3ZM12 11H15V12H12Z" />
+        <path className="eyes" fill="#112e32" d="M3 4H5V7H3ZM9 4H11V7H9Z" />
       </svg>
     </div>
   );

@@ -797,9 +797,9 @@ footer small {
   position: absolute;
   top: 0;
   left: 0;
-  width: 36px;
-  height: 32px;
-  margin: -32px 0 0 -18px;
+  width: 28px;
+  height: 22px;
+  margin: -22px 0 0 -14px;
   pointer-events: none;
   z-index: 2;
 }
@@ -810,9 +810,9 @@ footer small {
 }
 @media (max-width: 960px) {
   .sprout {
-    width: 27px;
-    height: 24px;
-    margin: -24px 0 0 -13px;
+    width: 22px;
+    height: 17px;
+    margin: -17px 0 0 -11px;
   }
 }
 .study .prose section {
