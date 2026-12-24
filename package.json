@@ -1,0 +1,47 @@
+{
+  "name": "portfolio",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "test": "node --experimental-strip-types --test tests/algorithms.mjs",
+    "build": "next build --webpack",
+    "dev": "next dev --webpack",
+    "lint": "eslint app components lib content",
+    "check": "tsc --noEmit",
+    "start": "next start",
+    "test:site": "node tests/site.mjs",
+    "pages": "GITHUB_PAGES=true SITE_URL=https://ynjg76.github.io/portfolio/ next build --webpack && touch out/.nojekyll"
+  },
+  "keywords": [],
+  "author": "",
+  "dependencies": {
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "katex": "^0.19.1",
+    "lucide-react": "^1.96.0",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "rehype-highlight": "^7.0.2",
+    "rehype-katex": "^7.0.1",
+    "remark-gfm": "^4.0.1",
+    "remark-math": "^6.0.0",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/katex": "^0.16.8",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/three": "^0.188.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "lighthouse": "^13.9.1",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "typescript": "^6.0.3"
+  },
+  "type": "module",
+  "private": true
+}
