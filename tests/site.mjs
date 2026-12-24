@@ -26,7 +26,6 @@ try {
     "/engineering/pneumatic-claw",
     "/engineering/vex-robot",
     "/about",
-    "/writing",
     "/experience",
     "/contact",
   ];
@@ -35,6 +34,7 @@ try {
   for (const route of routes) {
     await page.setViewportSize({ width: 1440, height: 960 });
     assert.equal((await page.goto(origin + route)).status(), 200);
+    assert.equal(await page.locator('a[href*="/writing"]').count(), 0);
     titles.add(await page.title());
     assert.equal(await page.locator("main h1").count(), 1);
     assert.ok(await page.locator("meta[name=description]").count());
@@ -105,7 +105,7 @@ try {
   console.log(errors);
   assert.equal(errors.length, 0);
   assert.equal((await page.goto(origin + "/missing-page")).status(), 404);
-  console.log("84 layouts and interaction checks passed");
+  console.log("78 layouts and interaction checks passed");
 } finally {
   await b.close();
 }

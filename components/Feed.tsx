@@ -37,16 +37,15 @@ export function Feed({
                 )}
               </div>
               <div>
-                <small>
-                  {home
-                    ? p.slug === "embodied-ai"
-                      ? "Proposed research"
-                      : p.fields.slice(0, 2).join(" · ")
-                    : p.status}{" "}
-                  {p.year}
-                </small>
-                <h3>{p.short}</h3>
-                <p>{p.summary}</p>
+                <h3>
+                  {p.short} <span aria-hidden>↗</span>
+                </h3>
+                <p>{p.subtitle}</p>
+                {!home && (
+                  <small>
+                    {p.status} {p.year}
+                  </small>
+                )}
               </div>
             </a>
           ))}

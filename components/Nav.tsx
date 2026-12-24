@@ -7,7 +7,7 @@ const links = [
   "Work",
   "Research",
   "Engineering",
-  "Writing",
+  "Experience",
   "About",
   "Contact",
 ];

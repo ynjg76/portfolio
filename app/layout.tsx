@@ -1,7 +1,5 @@
+import Sprout from "../components/Sprout";
 import { sitePath } from "../lib/path";
-import "@fontsource-variable/geist/index.css";
-import "@fontsource-variable/geist-mono/index.css";
-import "@fontsource-variable/newsreader/index.css";
 import "./style.css";
 import { Nav } from "../components/Nav";
 import { profile as p } from "../content/profile";
@@ -55,6 +53,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <Nav />
         <main className="wrap" id="main">
           {children}
+          <Sprout />
         </main>
         <footer>
           <div className="wrap">
@@ -64,13 +63,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               {p.place}
             </div>
             <div>
-              {[
-                "Research",
-                "Engineering",
-                "Writing",
-                "Experience",
-                "Contact",
-              ].map((s) => (
+              {["Research", "Engineering", "Experience", "Contact"].map((s) => (
                 <a key={s} href={sitePath("/" + s.toLowerCase())}>
                   {s}
                 </a>

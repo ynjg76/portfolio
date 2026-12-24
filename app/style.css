@@ -7,8 +7,9 @@
   --accent: #d94e32;
   --rust: #b23d24;
   --blue: #315d78;
-  --mono: "Geist Mono Variable", monospace;
-  --serif: "Newsreader Variable", serif;
+  --mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    "Courier New", monospace;
 }
 .dark {
   --bg: #191918;
@@ -32,9 +33,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font:
-    16px/1.55 "Geist Variable",
-    sans-serif;
+  font: 14px/1.65 var(--mono);
   letter-spacing: -0.015em;
 }
 a,
@@ -96,8 +95,8 @@ small {
 }
 .brand {
   gap: 14px;
-  font-size: 19px;
-  font-weight: 620;
+  font-size: 18px;
+  font-weight: 700;
   letter-spacing: -0.045em;
   margin-right: auto;
 }
@@ -176,7 +175,7 @@ footer small {
   margin-bottom: 22px;
 }
 .pageHead p {
-  font-size: 21px;
+  font-size: 15px;
   margin-top: 16px;
   max-width: 56ch;
 }
@@ -186,11 +185,11 @@ footer small {
 }
 .prose h2 {
   margin-top: 50px;
-  font-size: 34px;
+  font-size: 22px;
 }
 .prose p,
 .prose li {
-  font: 400 22px/1.52 var(--serif);
+  font: 400 15px/1.75 var(--mono);
   color: var(--ink);
   margin-bottom: 20px;
   max-width: none;
@@ -309,7 +308,7 @@ pre,
   border-color: var(--line);
 }
 .brand {
-  font-size: 18px;
+  font-size: 17px;
   gap: 10px;
 }
 .brand svg {
@@ -325,17 +324,18 @@ figure {
 h1,
 h2,
 h3 {
-  font: 480 42px/1.12 var(--serif);
-  letter-spacing: -0.037em;
+  font: 600 30px/1.28 var(--mono);
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
   text-wrap: pretty;
   margin-bottom: 18px;
 }
 h2,
 .prose h2 {
-  font-size: 32px;
+  font-size: 22px;
 }
 h3 {
-  font-size: 28px;
+  font-size: 19px;
   margin-bottom: 6px;
 }
 p {
@@ -361,16 +361,16 @@ small {
   padding: 32px 0 65px;
 }
 .intro h1 {
-  font-size: 42px;
+  font-size: 30px;
   margin-bottom: 17px;
 }
 .intro p {
-  font-size: 18px;
+  font-size: 15px;
   line-height: 1.58;
-  max-width: 49ch;
+  max-width: 59ch;
 }
 .intro a {
-  font-size: 16px;
+  font-size: 14px;
 }
 .wheel {
   position: relative;
@@ -449,7 +449,7 @@ figcaption {
   transform: scale(1.12);
 }
 .row h3 {
-  font-size: 23px;
+  font-size: 17px;
   margin: 0;
 }
 .row:hover h3 {
@@ -464,7 +464,7 @@ figcaption {
   max-width: 780px;
 }
 .pageHead p {
-  font-size: 18px;
+  font-size: 15px;
   color: var(--soft);
 }
 .pageHead small {
@@ -474,12 +474,10 @@ figcaption {
   padding-top: 1px;
 }
 .prose .pageHead p {
-  font:
-    18px/1.6 "Geist Variable",
-    sans-serif;
+  font: 15px/1.65 var(--mono);
 }
 .prose p {
-  font-size: 21px;
+  font-size: 15px;
 }
 footer small {
   font-size: 11px;
@@ -500,7 +498,7 @@ footer small {
     border: none;
   }
   .brand {
-    font-size: 17px;
+    font-size: 15px;
     gap: 10px;
   }
   .brand svg {
@@ -529,7 +527,7 @@ footer small {
   nav a {
     padding: 12px 0;
     border-top: 1px solid var(--line);
-    font-size: 20px;
+    font-size: 15px;
   }
 }
 @media (max-width: 960px) {
@@ -540,13 +538,13 @@ footer small {
     grid-template-columns: 54% 43%;
   }
   .intro p {
-    font-size: 16px;
+    font-size: 14px;
   }
   .entry {
     grid-template-columns: 35% 1fr;
   }
   .entry p {
-    font-size: 15px;
+    font-size: 14px;
   }
   .caption {
     font-size: 10px;
@@ -563,10 +561,10 @@ footer small {
   .intro h1,
   h1,
   .study h1 {
-    font-size: 35px;
+    font-size: 25px;
   }
   .intro p {
-    font-size: 16px;
+    font-size: 14px;
   }
   .wheel {
     max-width: 360px;
@@ -588,18 +586,18 @@ footer small {
     padding: 32px 0 22px;
   }
   .pageHead p {
-    font-size: 17px;
+    font-size: 15px;
   }
   .row h3 {
     margin-bottom: 6px;
   }
   .prose p,
   .prose li {
-    font-size: 20px;
+    font-size: 15px;
   }
   .prose h2,
   h2 {
-    font-size: 29px;
+    font-size: 20px;
   }
   .filters {
     gap: 14px;
@@ -615,7 +613,7 @@ footer small {
     gap: 14px;
   }
   .entry h3 {
-    font-size: 26px;
+    font-size: 18px;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -650,5 +648,178 @@ footer small {
   }
   .hero .wheel {
     max-width: 316px;
+  }
+}
+.intro a + a {
+  margin-left: 18px;
+}
+.hero {
+  padding: 18px 0 50px;
+}
+.workHeading,
+.workHeading div,
+.feed h3 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+.workHeading {
+  margin-bottom: 24px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.workHeading h2 {
+  margin: 0;
+}
+.workHeading div {
+  font-size: 13px;
+  color: var(--soft);
+}
+.feed {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 42px 32px;
+  margin-bottom: 84px;
+}
+.feed .entry {
+  display: block;
+  border: none;
+  padding: 0;
+}
+.feed .thumb {
+  margin-bottom: 17px;
+}
+.feed h3 {
+  font-size: 18px;
+  letter-spacing: -0.035em;
+  line-height: 1.35;
+  margin-bottom: 5px;
+}
+.feed h3 span {
+  color: var(--rust);
+  transition: transform 0.25s;
+}
+.feed a:hover span {
+  transform: translate(2px, -2px);
+}
+.feed p {
+  font-size: 14px;
+}
+.projectOverview {
+  display: grid;
+  grid-template-columns: 40% 55%;
+  gap: 5%;
+  align-items: center;
+  margin: 50px 0;
+}
+.study .projectOverview > * {
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.projectOverview .summary {
+  color: var(--ink);
+  font-size: 14px;
+}
+.study .prose {
+  max-width: none;
+}
+.study .prose section {
+  border-top: 1px solid var(--line);
+  padding: 28px 0 10px;
+  display: grid;
+  grid-template-columns: 26% minmax(0, 1fr);
+  gap: 6%;
+}
+.study .prose h2 {
+  font-size: 18px;
+  line-height: 1.4;
+  margin: 0 0 12px;
+}
+.study aside {
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+}
+@media (max-width: 960px) {
+  .projectOverview {
+    display: block;
+    margin: 28px 0;
+  }
+  .projectOverview .pageHead {
+    margin-bottom: 24px;
+  }
+  .study .projectOverview figure {
+    margin: auto;
+  }
+  .feed {
+    gap: 32px 24px;
+  }
+  nav {
+    gap: 16px;
+  }
+}
+@media (max-width: 740px) {
+  .hero {
+    padding: 30px 0;
+  }
+  .feed,
+  .study .prose section,
+  .workHeading {
+    display: block;
+  }
+  .feed .entry {
+    margin-bottom: 32px;
+  }
+  .workHeading div {
+    justify-content: flex-start;
+    margin-top: 10px;
+    font-size: 12px;
+  }
+  .feed .thumb {
+    margin-bottom: 12px;
+  }
+  .feed h3 {
+    font-size: 17px;
+  }
+  .intro h1 {
+    font-size: 27px;
+  }
+  .study .prose p {
+    font-size: 14px;
+  }
+}
+#main {
+  position: relative;
+}
+.sprout {
+  visibility: hidden;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 36px;
+  height: 32px;
+  margin: -32px 0 0 -18px;
+  pointer-events: none;
+  z-index: 2;
+}
+.sprout svg {
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 100%;
+}
+@media (max-width: 960px) {
+  .sprout {
+    width: 27px;
+    height: 24px;
+    margin: -24px 0 0 -13px;
+  }
+}
+.study .prose section {
+  padding-bottom: 24px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sprout {
+    display: none;
   }
 }

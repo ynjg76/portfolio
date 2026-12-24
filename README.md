@@ -29,15 +29,14 @@ In a second terminal run the browser tests with an installed Chromium binary.
 CHROME_PATH=/usr/bin/chromium npm run test:site
 ```
 
-Alternatively install Playwright Chromium with npx playwright install chromium and omit CHROME_PATH. TEST_URL overrides the local origin. Set SCREENSHOTS to a directory to save captures. The tests check 14 pages at six viewport widths and exercise navigation, theme persistence, filters, automatic animation, reduced motion and the missing-page response.
+Alternatively install Playwright Chromium with npx playwright install chromium and omit CHROME_PATH. TEST_URL overrides the local origin. Set SCREENSHOTS to a directory to save captures. The tests check 13 pages at six viewport widths and exercise navigation, theme persistence, filters, automatic animation, reduced motion and the missing-page response.
 
 ## Editing
 
 - Edit content/profile.ts for biography, location and optional public links. Use a mailto URL for an approved contact address. Empty fields stay hidden. The homepage introduction is in app/page.tsx.
-- Edit content/background.ts for education, experience and essay ideas. Only verified dates and durations are shown.
-- Add a Project object to content/projects.ts. Supply a unique kebab-case slug, area, title, short title, subtitle, status, fields, summary and sections. Each section starts with its heading followed by paragraphs. The first four projects appear on the homepage. Archives, filters, routes and sitemap entries follow automatically.
+- Edit content/background.ts for education, experience. Only verified dates and durations are shown.
+- Add a Project object to content/projects.ts. Supply a unique kebab-case slug, area, title, short title, subtitle, status, fields, summary and sections. Each section starts with its heading followed by paragraphs. Choose featured projects by slug in app/page.tsx. Archives, filters, routes and sitemap entries follow automatically.
 - Set image to a public asset path for a new project. Add custom drawings to components/Art.tsx and time-based illustrations to components/Demos.tsx. Register a new illustration by slug in components/Projects.tsx. Optional fields include gallery pairs, comparison paths, glb, video, code, publication and resource links. Treat all content as public once deployed.
-- Add a reviewed Article object to content/articles/index.ts. Include a unique slug, title, ISO date, category, description and Markdown body. Use plain level-two headings for automatic contents, GFM footnotes, dollar-delimited mathematics, fenced code with a language and Markdown image titles for captions. The optional figure field takes an existing demonstration slug. Articles with the same category appear as related reading.
 - Run the checks after edits. See ASSETS.md for missing evidence and permissions.
 
 ## GitHub Pages

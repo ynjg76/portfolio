@@ -34,12 +34,3 @@ export const questions = [
   "What makes intelligence physically useful?",
   "How can autonomous systems help people live more independently?",
 ];
-export const proposals = [
-  ["Robotics", "When a Robot Is Confidently Wrong"],
-  ["Research", "How Do You Give a Roundabout the Same Rush Hour Twice?"],
-  ["Research", "What Three-Tenths of a Second Taught Me About Simulation"],
-  ["Computer Science", "Teaching a Robot to Count"],
-  ["Personal Reflections", "Why I Started Building Robots"],
-  ["Computer Science", "What Does It Mean for a Machine to Understand?"],
-  ["Mathematics", "The Relationship Between Uncertainty and Intelligence"],
-];

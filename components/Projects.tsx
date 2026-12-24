@@ -133,33 +133,38 @@ export function Study({ p }: { p: Project }) {
           }),
         }}
       />
-      <div className="pageHead">
-        <small>
-          <a href={sitePath("/" + p.area)}>{p.area}</a> / {p.status}
-        </small>
-        <h1>{p.title}</h1>
-        <p>{p.subtitle}</p>
+      <div className="projectOverview">
+        <div className="pageHead">
+          <small>
+            <a href={sitePath("/" + p.area)}>{p.area}</a> / {p.status}
+          </small>
+          <h1>{p.title}</h1>
+          <p>{p.subtitle}</p>
+          <p className="summary">{p.summary}</p>
+          <div className="meta">{p.fields.join(" · ")}</div>
+        </div>
+        <Figure {...p} />
       </div>
-      <Figure {...p} />
       <div className="prose">
-        <div className="meta">{p.fields.join(" · ")}</div>
         {p.sections.map(([title, ...body]) => (
           <section key={title}>
             <h2>{title}</h2>
-            {body.map((s) => (
-              <p key={s}>{s}</p>
-            ))}
-            {title === "What the walls tell us" && (
-              <div
-                className="equation"
-                dangerouslySetInnerHTML={{
-                  __html: katex.renderToString(
-                    String.raw`w_i \propto \exp\left(-\frac{\|z-\hat z_i\|^2}{2\sigma^2}\right)`,
-                    { displayMode: true },
-                  ),
-                }}
-              />
-            )}
+            <div>
+              {body.map((s) => (
+                <p key={s}>{s}</p>
+              ))}
+              {title === "What the walls tell us" && (
+                <div
+                  className="equation"
+                  dangerouslySetInnerHTML={{
+                    __html: katex.renderToString(
+                      String.raw`w_i \propto \exp\left(-\frac{\|z-\hat z_i\|^2}{2\sigma^2}\right)`,
+                      { displayMode: true },
+                    ),
+                  }}
+                />
+              )}
+            </div>
           </section>
         ))}
         {p.publication && <Publication data={p.publication} />}

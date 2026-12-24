@@ -47,7 +47,9 @@ export default function Wheel({ url }: { url?: string }) {
       role="img"
       aria-label="Illustration of a seven-roller odometry wheel with its two hubs, through shaft and three fasteners"
     >
-      <img fetchPriority="high" src={sitePath("/split.webp")} alt="" />
+      {!ready && (
+        <img fetchPriority="high" src={sitePath("/split.webp")} alt="" />
+      )}
       <canvas aria-hidden ref={canvas} style={{ opacity: +ready }} />
     </div>
   );
