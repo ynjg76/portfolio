@@ -51,12 +51,12 @@ Regular local builds use the root path. Without SITE_URL they omit canonical lin
 
 ## Project visuals
 
-The roundabout, crosswalk and localization illustrations are short silent 3D renders. The site loads each video as its figure comes into view and uses the matching poster for reduced motion. The simulation geometry and camera movements are defined in `scenes/models.mjs`. The traffic paths and the particle filter come from `lib/simulation.ts`. Cars follow illustrative schedules and the robot is a conceptual model.
+The assistive arm, roundabout, crosswalk and localization illustrations are short silent 3D renders. The site loads each video as its figure comes into view and uses the matching poster for reduced motion. The simulation geometry and camera movements are defined in `scenes/models.mjs`. The traffic paths and the particle filter come from `lib/simulation.ts`. Cars follow illustrative schedules and the robot is a conceptual model.
 
 Normal builds use the included video files. To regenerate them from source with Node 24, Chromium and FFmpeg installed, run the following from the repository root.
 
 ```sh
-CHROME_PATH=/usr/bin/chromium node scenes/render.mjs orbit collision-prediction monte-carlo-localization
+CHROME_PATH=/usr/bin/chromium node scenes/render.mjs embodied-ai orbit collision-prediction monte-carlo-localization
 ```
 
 The flat indigo sprite walks along dividers and jumps to the next visible divider in the scroll direction. Reduced motion hides it. Use `CHROME_PATH=/usr/bin/chromium TEST_URL=http://127.0.0.1:3200/ node tests/sprout.mjs` to check this behavior.

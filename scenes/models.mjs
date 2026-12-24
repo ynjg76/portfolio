@@ -388,6 +388,154 @@ export function scene(key) {
       particles.instanceMatrix.needsUpdate = true;
     });
   }
+  if (key === "embodied-ai") {
+    view(0.45, 560, 855, 14, 0);
+    camera.position.y += 126;
+    camera.lookAt(0, 126, 0);
+    const shell = 0xe7eff2,
+      ink = 0x253447,
+      trim = 0x536578;
+    box(world, 0xc6d6da, 0, -12, 0, 2600, 24, 2600);
+    // A book, a cup and a receiving coaster.
+    const book = group(world, 150, 0, -122);
+    book.rotation.y = -0.27;
+    for (const h of [2, 22]) box(book, 0x206780, 0, h, 0, 114, 4, 147, 2);
+    box(book, white, 0, 12, 0, 109, 17, 142, 2);
+    box(book, 0x195775, -55, 12, 0, 6, 23, 147, 2);
+    box(book, orange, 22, 6, 79, 11, 2, 20);
+    for (const z of [-38, -30]) box(book, 0xa0d8d9, 0, 24.4, z, 63, 1, 2);
+    disc(world, 0x426875, 200, 2, 103, 60, 4, 64);
+    disc(world, 0x80b3b3, 200, 4, 103, 55, 2, 64);
+    band(world, white, 200, 5.2, 103, 49, 1.5);
+    const cup = group();
+    const profile = [
+      [0, 0],
+      [29, 0],
+      [32, 3],
+      [32, 75],
+      [31, 77],
+      [28, 77],
+      [27, 75],
+      [27, 6],
+      [0, 6],
+    ];
+    part(
+      cup,
+      new T.LatheGeometry(
+        profile.map(([r, h]) => new T.Vector2(r, h)),
+        64,
+      ),
+      orange,
+      0,
+      0,
+      0,
+    );
+    disc(cup, 0xe34413, 0, 8, 0, 32.4, 3, 64);
+    const base = group(world, -165, 0, 0);
+    disc(base, ink, 0, 6, 0, 81, 12, 64);
+    disc(base, shell, 0, 18, 0, 78, 15, 64);
+    for (let i = 0; i < 8; i++)
+      disc(
+        base,
+        trim,
+        68 * Math.cos((i * Math.PI) / 4),
+        26,
+        68 * Math.sin((i * Math.PI) / 4),
+        4,
+        3,
+        6,
+      );
+    disc(base, ink, 0, 36, 0, 58, 22);
+    disc(base, orange, 0, 46, 0, 59, 6);
+    const turret = group(base);
+    box(turret, shell, 0, 75, 0, 100, 55, 88, 12);
+    function joint(g, r) {
+      const axle = (color, z, rad, len, n = 48) => {
+        disc(g, color, 0, 0, z, rad, len, n).rotation.x = Math.PI / 2;
+      };
+      axle(ink, 0, r, 2 * r);
+      for (const s of [-1, 1]) {
+        axle(shell, s * r, r * 0.94, 10);
+        axle(trim, s * (r + 6), r * 0.68, 4);
+        axle(orange, s * (r + 9), r * 0.52, 4);
+        axle(ink, s * (r + 12), r * 0.23, 3, 8);
+        for (let i = 0; i < 6; i++) {
+          const a = (i * Math.PI) / 3;
+          const screw = disc(
+            g,
+            trim,
+            r * 0.79 * Math.cos(a),
+            r * 0.79 * Math.sin(a),
+            s * (r + 5),
+            2,
+            2,
+            6,
+          );
+          screw.rotation.x = Math.PI / 2;
+        }
+      }
+    }
+    const shoulder = group(turret, 0, 108, 0),
+      elbow = group(turret),
+      wrist = group(turret);
+    joint(shoulder, 48);
+    joint(elbow, 39);
+    joint(wrist, 27);
+    const L = 215,
+      M = 235;
+    function link(g, len, w) {
+      box(g, shell, len / 2, 0, 0, len, w, w, 12);
+      box(g, trim, len / 2, -w * 0.46, 0, len - 54, 10, w * 0.66, 4);
+      for (const s of [-1, 1]) {
+        box(g, ink, len / 2, 0, (s * w) / 2, len * 0.42, 10, 3, 1);
+        box(g, orange, len * 0.34, 0, s * (w / 2 + 2), 14, 6, 2);
+      }
+      box(g, ink, len * 0.72, 0, 0, 8, w + 1, w + 1, 4);
+    }
+    link(shoulder, L, 65);
+    link(elbow, M, 50);
+    const tool = group(wrist);
+    disc(tool, ink, 0, -30, 0, 20, 23);
+    disc(tool, orange, 0, -39, 0, 21, 5);
+    box(tool, trim, 0, -52, 0, 103, 22, 38, 5);
+    const jaws = [-1, 1].map((s) => {
+      const jaw = group(tool);
+      box(jaw, ink, s * 5, -86, 0, 11, 53, 24, 3);
+      box(jaw, 0x657784, s * 2, -105, 0, 4, 20, 25, 1);
+      return jaw;
+    });
+    animations.push((t) => {
+      const ease = (a, b) => {
+        const u = T.MathUtils.clamp((t - a) / (b - a), 0, 1);
+        return u * u * (3 - 2 * u);
+      };
+      const move = ease(1.65, 3.15),
+        carry = ease(1.17, 1.99) - ease(2.96, 3.73);
+      const x = 95 + 105 * move,
+        z = -5 + 108 * move,
+        h = 5 * move + 94 * carry;
+      cup.position.set(x, h, z);
+      const opening = 46 - 14 * (ease(0.76, 1.1) - ease(3.78, 4.1));
+      jaws.forEach((jaw, i) => (jaw.position.x = (2 * i - 1) * opening));
+      // Solve a two-link arm in the rotating shoulder plane. Keep the jaws upright.
+      const yaw = Math.atan2(z, x + 165),
+        d = Math.hypot(x + 165, z);
+      const v =
+        h + 145 + 68 * (1 - ease(0.1, 0.75)) + 62 * ease(4.17, 4.93) - 108;
+      const bend = -Math.acos(
+        T.MathUtils.clamp((d * d + v * v - L * L - M * M) / (2 * L * M), -1, 1),
+      );
+      const a =
+        Math.atan2(v, d) -
+        Math.atan2(M * Math.sin(bend), L + M * Math.cos(bend));
+      turret.rotation.y = -yaw;
+      shoulder.rotation.z = a;
+      elbow.position.set(L * Math.cos(a), 108 + L * Math.sin(a), 0);
+      elbow.rotation.z = a + bend;
+      wrist.position.set(d, 108 + v, 0);
+      tool.rotation.y = yaw;
+    });
+  }
   return (time) => {
     animations.forEach((run) => run(time));
     R.render(world, camera);

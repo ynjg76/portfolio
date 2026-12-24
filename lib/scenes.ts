@@ -1,4 +1,6 @@
 export const descriptions = {
+  "embodied-ai":
+    "A robotic arm picks up an orange cup beside a book and places it on a coaster.",
   orbit:
     "Isometric roundabout with cars merging, circulating and following a marked exit route.",
   "monte-carlo-localization":

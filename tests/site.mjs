@@ -87,7 +87,15 @@ try {
     "0",
   );
   assert.equal(await page.locator(".showcase video[src]").count(), 0);
-  assert.equal(await page.locator(".showcase video").count(), 3);
+  assert.equal(await page.locator(".showcase video").count(), 4);
+  assert.match(
+    await page.locator(".showcase .entry").first().getAttribute("href"),
+    /research\/embodied-ai/,
+  );
+  assert.match(
+    await page.locator(".showcase video").first().getAttribute("poster"),
+    /embodied-ai.webp/,
+  );
   assert.ok(
     await page.evaluate(() => {
       const rows = Array.from(
@@ -98,7 +106,7 @@ try {
     }),
   );
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  for (const r of [routes[3], routes[4], routes[6]]) {
+  for (const r of [routes[3], routes[4], routes[5], routes[6]]) {
     await page.goto(origin + r);
     assert.equal(await page.locator("main button,main input").count(), 0);
     const video = page.locator("main video.scene");

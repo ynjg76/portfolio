@@ -88,25 +88,21 @@ export function Figure({
   image?: string;
   short?: string;
 }) {
-  const figures: Record<string, ReactNode> = {
-    "embodied-ai": <Architecture />,
-  };
   return (
     <figure style={{ viewTransitionName: slug }}>
       {glb ? (
         <Wheel url={glb} />
+      ) : image ? (
+        <img src={image} alt={short} />
       ) : (
-        figures[slug] ||
-        (image ? <img src={image} alt={short} /> : <Art slug={slug} />)
+        <Art slug={slug} />
       )}
       <figcaption>
         {glb || image
           ? short
-          : slug === "embodied-ai"
-            ? "Proposed architecture"
-            : !hasScene(slug)
-              ? "Concept illustration · Not to scale"
-              : "3D illustration · No experimental data"}
+          : !hasScene(slug)
+            ? "Concept illustration · Not to scale"
+            : "3D illustration · No experimental data"}
       </figcaption>
     </figure>
   );
@@ -159,6 +155,8 @@ export function Study({ p }: { p: Project }) {
               {body.map((s) => (
                 <p key={s}>{s}</p>
               ))}
+              {p.slug === "embodied-ai" &&
+                title === "A proposed intermediate step" && <Architecture />}
               {title === "What the walls tell us" && (
                 <div
                   className="equation"

@@ -37,14 +37,12 @@ export default function Home() {
           </div>
         </div>
         <Feed
-          items={projects.filter((p) =>
-            [
-              "orbit",
-              "monte-carlo-localization",
-              "collision-prediction",
-              "embodied-ai",
-            ].includes(p.slug),
-          )}
+          items={[
+            "embodied-ai",
+            "orbit",
+            "monte-carlo-localization",
+            "collision-prediction",
+          ].flatMap((slug) => projects.filter((p) => p.slug === slug))}
           home
         />
       </section>
