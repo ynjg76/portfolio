@@ -786,87 +786,198 @@ footer small {
 }
 .sprout {
   visibility: hidden;
-  position: fixed;
-
-  top: 0;
+  position: absolute;
   left: 0;
-  width: 48px;
-  height: 40px;
-  margin: -40px 0 0 -24px;
+  width: 40px;
+  height: 27px;
   pointer-events: none;
   z-index: 2;
 }
 .sprout svg {
+  display: block;
   width: 100%;
   height: 100%;
-  transform-origin: 50% 100%;
+  overflow: visible;
+  transform: scaleX(var(--face, 1));
 }
-@media (max-width: 960px) {
+@media (max-width: 740px) {
   .sprout {
-    width: 36px;
-    height: 30px;
-    margin: -30px 0 0 -18px;
+    width: 33px;
+    height: 22px;
   }
 }
-.study .prose section {
-  padding-bottom: 24px;
+@media (prefers-reduced-motion: no-preference) {
+  #work .workHeading {
+    padding-bottom: 40px;
+  }
+  .study .prose section {
+    padding-bottom: 38px;
+  }
+  .study .prose {
+    padding-top: 36px;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .sprout {
     display: none;
   }
 }
-
+.sprout .puppet,
+.sprout .shadow {
+  transform-origin: 24px 32px;
+}
+.sprout .frontArm {
+  transform-origin: 11px 20px;
+}
+.sprout .backArm {
+  transform-origin: 37px 19px;
+}
 .sprout .eyes {
-  transform-box: fill-box;
-  transform-origin: center;
+  transform-origin: 28px 20px;
+  animation: blink 3.2s infinite;
 }
-.sprout .grip,
-.sprout[data-phase="slide"] .normal {
-  display: none;
+.sprout[data-phase="walk"] .frontFoot,
+.sprout[data-phase="walk"] .backFoot {
+  animation: footstep var(--stride) linear infinite;
 }
-.sprout[data-phase="slide"] .grip {
-  display: inline;
+.sprout[data-phase="walk"] .backFoot {
+  animation-delay: calc(var(--stride) / -2);
 }
-.sprout:is([data-phase="leap"], [data-phase="return"]) .nearArm {
-  transform-origin: 11px 31px;
-  transform: translateY(-3px) rotate(78deg);
+.sprout[data-phase="walk"] .torso {
+  animation: bob calc(var(--stride) / 2) ease-in-out infinite;
 }
-.sprout:is([data-phase="leap"], [data-phase="return"]) .farArm {
-  transform-origin: 40px 31px;
-  transform: translateY(-3px) rotate(-85deg);
+.sprout[data-phase="walk"] :is(.frontArm, .backArm) {
+  animation: swing var(--stride) ease-in-out infinite;
 }
-.sprout:is([data-phase="leap"], [data-phase="return"]) .feet {
-  transform: translateY(-2px);
+.sprout[data-phase="walk"] .backArm {
+  animation-delay: calc(var(--stride) / -2);
 }
-.sprout .dust {
-  position: absolute;
-  bottom: 100%;
-  right: 0;
-  width: 4px;
-  height: 4px;
-  background: #6475ed;
-  opacity: 0;
+.sprout[data-phase="wave"] .frontArm {
+  animation: hello 1.25s ease-in-out;
 }
-.sprout[data-phase="slide"] .dust {
-  animation: flit 0.39s steps(6) infinite;
+.sprout[data-phase="peek"] .look {
+  animation: peek 1.54s ease-in-out;
 }
-.sprout .dust:nth-child(2) {
-  right: 6px;
-  animation-delay: -0.14s;
+.sprout[data-phase="peek"] .puppet {
+  animation: lean 1.54s ease-in-out;
 }
-.sprout .dust:nth-child(3) {
-  right: 3px;
-  animation-delay: -0.28s;
+.sprout[data-phase="bounce"] .puppet {
+  animation: hop 0.49s ease-in-out 2;
 }
-@keyframes flit {
-  from {
-    opacity: 1;
-    transform: translate(0, 0);
+.sprout[data-phase="bounce"] .shadow {
+  animation: shrink 0.49s ease-in-out 2;
+}
+.sprout[data-phase="stretch"] .puppet {
+  animation: stretch 1.4s ease-in-out;
+}
+.sprout[data-phase="stretch"] .frontArm {
+  animation: reach 1.4s ease-in-out;
+}
+.sprout[data-phase="stretch"] .backArm {
+  animation: reachBack 1.4s ease-in-out;
+}
+@keyframes blink {
+  0%,
+  93%,
+  99%,
+  100% {
+    transform: scaleY(1);
   }
-  to {
-    opacity: 0;
-    transform: translate(-7px, -22px) scale(0.45);
+  96% {
+    transform: scaleY(0.12);
+  }
+}
+@keyframes footstep {
+  0%,
+  100% {
+    transform: translateX(6px);
+  }
+  50% {
+    transform: translateX(-6px);
+  }
+  75% {
+    transform: translateY(-4px);
+  }
+}
+@keyframes bob {
+  50% {
+    transform: translateY(-2px);
+  }
+}
+@keyframes swing {
+  0%,
+  100% {
+    transform: rotate(-26deg);
+  }
+  50% {
+    transform: rotate(26deg);
+  }
+}
+@keyframes hello {
+  20%,
+  50%,
+  80% {
+    transform: rotate(120deg);
+  }
+  35%,
+  65% {
+    transform: rotate(78deg);
+  }
+}
+@keyframes peek {
+  20%,
+  46% {
+    transform: translate(3px, 2px);
+  }
+  59%,
+  84% {
+    transform: translate(-4px, -2px);
+  }
+}
+@keyframes lean {
+  20%,
+  46% {
+    transform: rotate(9deg);
+  }
+  59%,
+  84% {
+    transform: rotate(-6deg);
+  }
+}
+@keyframes hop {
+  14%,
+  88% {
+    transform: scale(1.1, 0.76);
+  }
+  50% {
+    transform: translateY(-10px) scale(0.98, 1.04);
+  }
+}
+@keyframes shrink {
+  50% {
+    transform: scaleX(0.55);
+    opacity: 0.07;
+  }
+}
+@keyframes stretch {
+  18% {
+    transform: scale(1.05, 0.82);
+  }
+  42%,
+  78% {
+    transform: scale(0.93, 1.16);
+  }
+}
+@keyframes reach {
+  42%,
+  78% {
+    transform: rotate(101deg);
+  }
+}
+@keyframes reachBack {
+  42%,
+  78% {
+    transform: rotate(-101deg);
   }
 }
 .contactLink {

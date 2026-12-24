@@ -59,4 +59,4 @@ Normal builds use the included video files. To regenerate them from source with 
 CHROME_PATH=/usr/bin/chromium node scenes/render.mjs orbit collision-prediction monte-carlo-localization
 ```
 
-The character stays on a section divider until it approaches the header. It grips the viewport edge during downward scrolling and jumps to a visible divider after scrolling stops. Use `CHROME_PATH=/usr/bin/chromium TEST_URL=http://127.0.0.1:3200/ node tests/sprout.mjs` to check this behavior.
+The indigo character walks on visible dividers, occasionally waving, looking around, hopping or stretching. Reduced motion hides it. Use `CHROME_PATH=/usr/bin/chromium TEST_URL=http://127.0.0.1:3200/ node tests/sprout.mjs` to check this behavior.

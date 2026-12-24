@@ -1,209 +1,119 @@
 "use client";
-import Voxel from "./Voxel";
 import { useEffect, useRef } from "react";
+import Voxel from "./Voxel";
 
-type Point = { x: number; y: number };
-type Phase = "rest" | "leap" | "slide" | "return";
-const clamp = (value: number, min: number, max: number) =>
-  Math.max(min, Math.min(max, value));
-const mix = (from: number, to: number, t: number) => from + (to - from) * t;
+const actions = { wave: 1250, peek: 1540, bounce: 980, stretch: 1400 };
+type Action = keyof typeof actions;
+const choices = Object.keys(actions) as Action[];
 
-/** Keep the character on document ledges until it gets close to the sticky header.
- * During the jump and slide its feet are positioned in viewport coordinates. */
 export default function Sprout() {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const buddy = ref.current!,
-      main = buddy.parentElement!,
-      sprite = buddy.querySelector("svg")!;
-    const work = main.querySelector(".workHeading");
-    const sections = main.querySelectorAll(".study .prose section");
-    if (!work && !sections.length) return;
+    const buddy = ref.current!;
+    const main = buddy.parentElement!;
+    const ledges = Array.from(
+      main.querySelectorAll(
+        ".workHeading, .showcase .entry, .study .prose section",
+      ),
+    );
+    if (!ledges.length) return;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const header = document.querySelector("header")!;
-    let ledges: Point[] = [],
-      index = 0,
-      feet = { x: 0, y: 0 },
-      start = feet,
-      target = feet;
-    let phase: Phase = "rest",
+    let ledge: Element | undefined;
+    let timer = 0,
       frame = 0,
-      began = 0,
-      lastScroll = 0,
-      lastY = scrollY,
-      previous = 0,
-      speed = 0;
-    const ledge = (i: number) => ({ x: ledges[i].x, y: ledges[i].y - scrollY });
-    const wall = () =>
-      document.documentElement.clientWidth - buddy.offsetWidth / 2;
-    const threshold = () =>
-      header.offsetHeight + Math.min(70, innerHeight * 0.075);
-    function paint(p: Point) {
-      feet = p;
-      buddy.style.transform = `translate3d(${Math.round(p.x)}px,${Math.round(p.y)}px,0)`;
+      direction = 1;
+    let last: Action | undefined;
+    let x = 0,
+      left = 0,
+      right = 0;
+
+    function gesture() {
+      const options = choices.filter((key) => key !== last);
+      last = options[Math.floor(Math.random() * options.length)];
+      buddy.dataset.phase = last;
+      timer = window.setTimeout(walk, actions[last]);
     }
-    function setPhase(value: Phase, now: number) {
-      phase = value;
-      buddy.dataset.phase = value;
-      began = now;
-      start = feet;
-    }
-    function choose(y: number) {
-      const top = threshold() + 28;
-      let score = Infinity,
-        best = 0;
-      ledges.forEach((_, i) => {
-        const p = ledge(i);
-        const penalty = p.y < top || p.y > innerHeight - 10 ? innerHeight : 0;
-        const dist = Math.abs(p.y - y) + penalty;
-        if (dist < score) {
-          score = dist;
-          best = i;
-        }
-      });
-      return best;
-    }
-    function schedule() {
-      if (!frame && !reduced.matches) frame = requestAnimationFrame(tick);
-    }
-    function leap(now: number) {
-      setPhase("leap", now);
-      target = { x: wall(), y: threshold() + 48 };
-      schedule();
-    }
-    function release(now: number) {
-      index =
-        scrollY < 12
-          ? 0
-          : choose(clamp(feet.y + 70, innerHeight * 0.46, innerHeight * 0.8));
-      setPhase("return", now);
-      schedule();
-    }
-    function tick(now: number) {
-      frame = 0;
-      const dt = Math.min(40, now - previous) / 1000;
-      previous = now;
-      if (phase === "rest") return;
-      if (phase === "slide") {
-        const y = Math.min(
-          innerHeight * 0.83,
-          feet.y + dt * (140 + Math.min(350, speed * 0.55)),
-        );
-        paint({ x: wall(), y });
-        if (now - lastScroll > 165 && now - began > 195) release(now);
-      } else {
-        const headingOut = phase === "leap";
-        const end = headingOut ? target : ledge(index);
-        const t = clamp((now - began) / (headingOut ? 275 : 405), 0, 1);
-        const height = headingOut
-          ? Math.min(42, innerHeight * 0.05)
-          : Math.min(100, innerHeight * 0.13);
-        paint({
-          x: mix(start.x, end.x, t),
-          y: mix(start.y, end.y, t) - height * 4 * t * (1 - t),
-        });
-        if (t >= 1) {
-          if (headingOut) setPhase("slide", now);
-          else {
-            setPhase("rest", now);
-            sprite.animate(
-              [
-                { transform: "scale(1.14,.72)" },
-                { transform: "scale(.96,1.06)" },
-                { transform: "scale(1)" },
-              ],
-              { duration: 180 },
-            );
-            buddy
-              .querySelector(".normal .eyes")!
-              .animate(
-                [
-                  { transform: "scaleY(1)" },
-                  { transform: "scaleY(.14)" },
-                  { transform: "scaleY(1)" },
-                ],
-                { duration: 165 },
-              );
-            if (end.y < threshold() && now - lastScroll < 150) leap(now);
-            else if (end.y > innerHeight || end.y < 0) {
-              index = choose(innerHeight * 0.56);
-              paint(ledge(index));
-            }
-            return;
-          }
-        }
+    function walk() {
+      if (Math.random() < 0.36) direction *= -1;
+      if (x - left < 52) direction = 1;
+      if (right - x < 52) direction = -1;
+      const distance = Math.min(
+        direction > 0 ? right - x : x - left,
+        54 + Math.random() * 94,
+      );
+      const duration = (distance / (30 + Math.random() * 14)) * 1000;
+      buddy.dataset.phase = "walk";
+      buddy.style.setProperty("--face", String(direction));
+      buddy.style.setProperty(
+        "--stride",
+        duration / Math.max(1, Math.round(distance / 21)) + "ms",
+      );
+      const origin = x;
+      const start = performance.now();
+      function step(now: number) {
+        const t = Math.min(1, Math.max(0, (now - start) / duration));
+        x = origin + direction * distance * t;
+        buddy.style.transform = `translateX(${x}px)`;
+        if (t < 1) frame = requestAnimationFrame(step);
+        else gesture();
       }
-      schedule();
+      frame = requestAnimationFrame(step);
     }
-    function scroll() {
-      if (reduced.matches) return;
-      const now = performance.now(),
-        dy = scrollY - lastY;
-      if (!dy) return;
-      speed = (Math.abs(dy) * 1000) / Math.max(16, now - lastScroll);
-      lastY = scrollY;
-      lastScroll = now;
-      if (phase === "rest") {
-        const p = ledge(index);
-        if (dy > 0 && p.y <= threshold()) {
-          paint({ x: p.x, y: threshold() });
-          leap(now);
-        } else if (
-          dy < 0 &&
-          (p.y > innerHeight - 10 || (scrollY < 12 && index !== 0))
-        ) {
-          paint({ x: p.x, y: Math.min(innerHeight - 10, p.y) });
-          release(now);
-        } else paint(p);
-      } else if (phase === "slide" && dy < 0) release(now);
-    }
-    function layout() {
+    function stop() {
+      clearTimeout(timer);
       cancelAnimationFrame(frame);
-      frame = 0;
-      lastY = scrollY;
-      if (reduced.matches) return;
-      const rect = main.getBoundingClientRect();
-      const point = (el: Element, fraction: number, bottom = false) => {
-        const box = el.getBoundingClientRect();
-        return {
-          x: rect.left + rect.width * fraction,
-          y: (bottom ? box.bottom : box.top) + scrollY,
-        };
-      };
-      ledges = [];
-      if (work) {
-        ledges.push(point(work, innerWidth <= 740 ? 0.94 : 0.435, true));
-        main
-          .querySelectorAll(".showcase .entry")
-          .forEach((row, i) =>
-            ledges.push(point(row, i % 2 ? 0.3 : 0.72, true)),
-          );
-      } else
-        sections.forEach((el, i) =>
-          ledges.push(point(el, i % 2 ? 0.78 : 0.23)),
-        );
-      ledges.push(point(document.querySelector("footer")!, 0.54));
-      index = scrollY < 12 ? 0 : choose(innerHeight * 0.56);
-      setPhase("rest", performance.now());
-      paint(ledge(index));
+      buddy.style.visibility = "hidden";
+      ledge = undefined;
+    }
+    // Stay attached to the document while scrolling. Only switch dividers
+    // once the occupied one has left the reading area.
+    function place() {
+      if (reduced.matches || document.hidden) return stop();
+      const top = header.getBoundingClientRect().bottom + 40;
+      const lines = ledges
+        .map((el) => {
+          const rect = el.getBoundingClientRect();
+          return {
+            el,
+            rect,
+            y: el.matches("section") ? rect.top : rect.bottom,
+          };
+        })
+        .filter((line) => line.y > top && line.y <= innerHeight);
+      const line = lines.find((l) => l.el === ledge) ?? lines[0];
+      if (!line) return stop();
+      const box = main.getBoundingClientRect();
+      left = line.rect.left - box.left + 4;
+      right = line.rect.right - box.left - buddy.offsetWidth - 4;
+      if (right <= left) return stop();
+      buddy.style.top = line.y - box.top - buddy.offsetHeight + "px";
+      if (line.el === ledge && x >= left && x <= right) return;
+      stop();
+      ledge = line.el;
+      x = left + (right - left) * (0.32 + Math.random() * 0.36);
+      buddy.style.transform = `translateX(${x}px)`;
       buddy.style.visibility = "visible";
+      buddy.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220 });
+      walk();
     }
-    const observer = new ResizeObserver(layout);
+    const observer = new ResizeObserver(place);
     observer.observe(main);
-    window.addEventListener("scroll", scroll, { passive: true });
-    reduced.addEventListener("change", layout);
+    window.addEventListener("scroll", place, { passive: true });
+    window.addEventListener("resize", place);
+    document.addEventListener("visibilitychange", place);
+    reduced.addEventListener("change", place);
     return () => {
+      stop();
       observer.disconnect();
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", scroll);
-      reduced.removeEventListener("change", layout);
+      window.removeEventListener("scroll", place);
+      window.removeEventListener("resize", place);
+      document.removeEventListener("visibilitychange", place);
+      reduced.removeEventListener("change", place);
     };
   }, []);
   return (
     <div ref={ref} className="sprout" aria-hidden="true">
-      <span className="dust" />
-      <span className="dust" />
-      <span className="dust" />
       <Voxel />
     </div>
   );
