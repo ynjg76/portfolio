@@ -1,101 +1,97 @@
 "use client";
 import { useEffect, useRef } from "react";
-import Voxel from "./Voxel";
-
-const actions = { wave: 1250, peek: 1540, bounce: 980, stretch: 1400 };
-type Action = keyof typeof actions;
-const choices = Object.keys(actions) as Action[];
 
 export default function Sprout() {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const buddy = ref.current!;
     const main = buddy.parentElement!;
-    const ledges = Array.from(
+    const lines = Array.from(
       main.querySelectorAll(
         ".workHeading, .showcase .entry, .study .prose section",
       ),
     );
-    if (!ledges.length) return;
+    if (!lines.length) return;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const header = document.querySelector("header")!;
-    let ledge: Element | undefined;
-    let timer = 0,
-      frame = 0,
-      direction = 1;
-    let last: Action | undefined;
-    let x = 0,
-      left = 0,
-      right = 0;
+    let current = -1,
+      direction = 1,
+      timer = 0;
+    let flight: Animation | undefined;
 
-    function gesture() {
-      const options = choices.filter((key) => key !== last);
-      last = options[Math.floor(Math.random() * options.length)];
-      buddy.dataset.phase = last;
-      timer = window.setTimeout(walk, actions[last]);
-    }
-    function walk() {
-      if (Math.random() < 0.36) direction *= -1;
-      if (x - left < 52) direction = 1;
-      if (right - x < 52) direction = -1;
-      const distance = Math.min(
-        direction > 0 ? right - x : x - left,
-        54 + Math.random() * 94,
-      );
-      const duration = (distance / (30 + Math.random() * 14)) * 1000;
-      buddy.dataset.phase = "walk";
-      buddy.style.setProperty("--face", String(direction));
-      buddy.style.setProperty(
-        "--stride",
-        duration / Math.max(1, Math.round(distance / 21)) + "ms",
-      );
-      const origin = x;
-      const start = performance.now();
-      function step(now: number) {
-        const t = Math.min(1, Math.max(0, (now - start) / duration));
-        x = origin + direction * distance * t;
-        buddy.style.transform = `translateX(${x}px)`;
-        if (t < 1) frame = requestAnimationFrame(step);
-        else gesture();
-      }
-      frame = requestAnimationFrame(step);
-    }
     function stop() {
       clearTimeout(timer);
-      cancelAnimationFrame(frame);
+      flight?.cancel();
+      flight = undefined;
+      current = -1;
       buddy.style.visibility = "hidden";
-      ledge = undefined;
     }
-    // Stay attached to the document while scrolling. Only switch dividers
-    // once the occupied one has left the reading area.
-    function place() {
-      if (reduced.matches || document.hidden) return stop();
-      const top = header.getBoundingClientRect().bottom + 40;
-      const lines = ledges
-        .map((el) => {
-          const rect = el.getBoundingClientRect();
-          return {
-            el,
-            rect,
-            y: el.matches("section") ? rect.top : rect.bottom,
-          };
+    function visible() {
+      const top =
+        header.getBoundingClientRect().bottom + buddy.offsetHeight + 12;
+      const origin = main.getBoundingClientRect().top;
+      return lines
+        .map((el, index) => {
+          const box = el.getBoundingClientRect();
+          const y = el.matches("section") ? box.top : box.bottom;
+          return { index, y: y - origin - buddy.offsetHeight, screen: y };
         })
-        .filter((line) => line.y > top && line.y <= innerHeight);
-      const line = lines.find((l) => l.el === ledge) ?? lines[0];
-      if (!line) return stop();
-      const box = main.getBoundingClientRect();
-      left = line.rect.left - box.left + 4;
-      right = line.rect.right - box.left - buddy.offsetWidth - 4;
-      if (right <= left) return stop();
-      buddy.style.top = line.y - box.top - buddy.offsetHeight + "px";
-      if (line.el === ledge && x >= left && x <= right) return;
-      stop();
-      ledge = line.el;
-      x = left + (right - left) * (0.32 + Math.random() * 0.36);
-      buddy.style.transform = `translateX(${x}px)`;
-      buddy.style.visibility = "visible";
-      buddy.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220 });
-      walk();
+        .filter((l) => l.screen >= top && l.screen <= innerHeight);
+    }
+    function place() {
+      if (document.hidden || reduced.matches) return stop();
+      const levels = visible();
+      if (!levels.length) return stop();
+      const level = levels.find((l) => l.index === current);
+      if (level && flight) return;
+      if (!level) {
+        const next =
+          current < 0 || current < levels[0].index
+            ? levels[0]
+            : levels[levels.length - 1];
+        stop();
+        current = next.index;
+        buddy.dataset.phase = "land";
+        buddy.style.visibility = "visible";
+        timer = window.setTimeout(jump, 850);
+      }
+      buddy.style.top =
+        (level ?? levels.find((l) => l.index === current)!).y + "px";
+    }
+    function jump() {
+      const levels = visible();
+      const i = levels.findIndex((l) => l.index === current);
+      if (i < 0) return place();
+      if (!levels[i + direction]) direction *= -1;
+      const from = levels[i],
+        to = levels[i + direction] ?? from;
+      const dy = to.y - from.y;
+      // A parabola with an apex just above the higher divider, in either direction.
+      const rise = Math.min(
+        22,
+        Math.min(from.screen, to.screen) -
+          header.getBoundingClientRect().bottom -
+          buddy.offsetHeight -
+          2,
+      );
+      const lift = Math.sqrt(rise + Math.max(0, -dy));
+      const fall = Math.sqrt(rise + Math.max(0, dy));
+      const arc = Math.min(44, (innerWidth - main.offsetWidth) / 2 + 10);
+      const frames = Array.from({ length: 41 }, (_, n) => {
+        const t = n / 40;
+        const y = (t * (lift + fall) - lift) ** 2 - lift ** 2;
+        const x = dy ? 4 * t * (1 - t) * arc : 0;
+        return { transform: `translate(${x}px,${y}px)` };
+      });
+      current = to.index;
+      buddy.dataset.phase = "jump";
+      flight = buddy.animate(frames, { duration: dy ? 720 : 430 });
+      flight.onfinish = () => {
+        flight = undefined;
+        buddy.dataset.phase = "land";
+        buddy.style.top = to.y + "px";
+        timer = window.setTimeout(jump, 1900);
+      };
     }
     const observer = new ResizeObserver(place);
     observer.observe(main);
@@ -114,7 +110,12 @@ export default function Sprout() {
   }, []);
   return (
     <div ref={ref} className="sprout" aria-hidden="true">
-      <Voxel />
+      <svg viewBox="0 0 18 12" shapeRendering="crispEdges">
+        <path d="M6 1h6v1h2v2h2v6H2V4h2V2h2Z" />
+        <path fill="#171634" d="M5 5h2v3H5zm6 0h2v3h-2z" />
+        <path className="arms" d="M0 7h1V6h2v2H2v1H0zm15-1h2v1h1v2h-2V8h-1z" />
+        <path className="feet" d="M4 10h3v2H4zm7 0h3v2h-3z" />
+      </svg>
     </div>
   );
 }

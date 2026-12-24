@@ -7,61 +7,55 @@ const browser = await chromium.launch({
 try {
   await Promise.all(
     [1440, 768, 375].map(async (width) => {
-      const page = await browser.newPage({
-        viewport: { width, height: width === 1440 ? 900 : 812 },
-      });
-      const url = process.env.TEST_URL || "http://127.0.0.1:3100/";
-      await page.goto(url);
+      const page = await browser.newPage({ viewport: { width, height: 760 } });
+      await page.goto(process.env.TEST_URL || "http://127.0.0.1:3100/");
       const buddy = page.locator(".sprout");
-      const heading = page.locator(".workHeading");
-      await heading.scrollIntoViewIfNeeded();
-      const walking = page.locator('.sprout[data-phase="walk"]');
-      await walking.waitFor({ timeout: 6000 });
-      const start = await buddy.boundingBox();
-      await page.waitForTimeout(570);
-      const end = await buddy.boundingBox();
-      assert.ok(Math.abs(end.x - start.x) > 8);
-      assert.equal(
-        await buddy.evaluate((el) => getComputedStyle(el).pointerEvents),
-        "none",
-      );
-      assert.ok(
-        Math.abs(
-          end.y +
-            end.height -
-            (await heading.evaluate((el) => el.getBoundingClientRect().bottom)),
-        ) < 2,
-      );
-      if (process.env.SCREENSHOTS)
-        await page.screenshot({
-          path: process.env.SCREENSHOTS + "/walk" + width + ".png",
-        });
-      const gesture = page.locator(
-        '.sprout[data-phase]:not([data-phase="walk"])',
-      );
-      await gesture.waitFor({ timeout: 6500 });
-      const first = await gesture.getAttribute("data-phase");
-      await walking.waitFor();
-      await gesture.waitFor({ timeout: 6500 });
-      assert.notEqual(await gesture.getAttribute("data-phase"), first);
-      await page.evaluate(() =>
-        window.scrollBy({
-          top: document.querySelector(".workHeading").getBoundingClientRect()
-            .bottom,
-          behavior: "instant",
-        }),
-      );
-      await page.waitForFunction(
-        () => document.querySelector(".sprout").getBoundingClientRect().y > 55,
-      );
-      const box = await buddy.boundingBox();
-      assert.ok(box.x > 0 && box.x + box.width < width && box.y < 812);
+      await page
+        .locator(".workHeading")
+        .evaluate((el) =>
+          window.scrollBy({
+            top: el.getBoundingClientRect().bottom - 200,
+            behavior: "instant",
+          }),
+        );
+      await buddy.waitFor({ timeout: 5000 });
+      const levels = await page
+        .locator(".workHeading,.showcase .entry")
+        .evaluateAll((els) =>
+          els
+            .map((el) => el.getBoundingClientRect().bottom)
+            .filter((y) => y <= innerHeight),
+        );
+      assert.equal(levels.length, 2);
+      for (const y of [levels[0], levels[1], levels[0]]) {
+        await page.waitForFunction(
+          (y) => {
+            const el = document.querySelector('.sprout[data-phase="land"]');
+            return el && Math.abs(el.getBoundingClientRect().bottom - y) < 2;
+          },
+          y,
+          { timeout: 6500 },
+        );
+        if (y === levels[1] && process.env.SCREENSHOTS)
+          await page.screenshot({
+            path: process.env.SCREENSHOTS + "/hop" + width + ".png",
+          });
+        await page
+          .locator('.sprout[data-phase="jump"]')
+          .waitFor({ timeout: 3500 });
+        await page.waitForTimeout(310);
+        assert.equal(
+          await page.evaluate(() => document.documentElement.scrollWidth),
+          width,
+        );
+        assert.equal(
+          await buddy.evaluate((el) => getComputedStyle(el).pointerEvents),
+          "none",
+        );
+      }
       await page.emulateMedia({ reducedMotion: "reduce" });
       await buddy.waitFor({ state: "hidden" });
-      console.log(
-        width,
-        "walking, gestures, divider change and reduced motion passed",
-      );
+      console.log(width, "down, up, viewport bounds and reduced motion passed");
     }),
   );
 } finally {
