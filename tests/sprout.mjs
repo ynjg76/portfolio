@@ -17,6 +17,26 @@ try {
     const start = await read();
     assert.ok(start);
     await page.evaluate(() =>
+      window.scrollTo({ top: 88, behavior: "instant" }),
+    );
+    await page.waitForTimeout(100);
+    const effects = await page
+      .locator(".sprout")
+      .evaluate((el) =>
+        [...el.querySelectorAll(".arms,.dust")].map(
+          (part) => part.getAnimations().length,
+        ),
+      );
+    assert.deepEqual(effects, [1, 1, 1, 1]);
+    await page.waitForTimeout(750);
+    const side = await page.locator(".sprout").boundingBox();
+    assert.ok(side.x >= 0 && side.x + side.width <= w);
+    assert.equal(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+      w,
+    );
+    assert.notEqual(start, await read());
+    await page.evaluate(() =>
       window.scrollTo({ top: innerHeight * 0.55, behavior: "instant" }),
     );
     await page.waitForTimeout(140);

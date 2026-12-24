@@ -27,39 +27,87 @@ export default function Sprout() {
       const matrix = new DOMMatrix(getComputedStyle(buddy).transform);
       const from = { x: matrix.m41, y: matrix.m42 };
       flight?.cancel();
+      buddy
+        .getAnimations({ subtree: true })
+        .forEach((animation) => animation.cancel());
       buddy.style.transform = place(to);
       buddy.style.visibility = "visible";
       if (current >= 0 && !immediate && !motion.matches) {
-        const distance = Math.hypot(to.x - from.x, to.y - from.y);
-        const height = Math.min(104, 30 + distance * 0.17);
-        const frames = Array.from({ length: 21 }, (_, i) => {
-          const t = i / 20;
+        const dx = to.x - from.x,
+          dy = to.y - from.y;
+        const direction = Math.sign(dx);
+        const distance = Math.hypot(dx, dy);
+        const height = Math.min(112, 34 + distance * 0.19);
+        const air = Math.min(485, 245 + distance * 0.42);
+        const skid = Math.min(76, Math.abs(dx) * 0.2) * direction;
+        const brake = Math.abs(skid) > 12 ? 205 : 90;
+        const duration = air + brake;
+        const contact = air / duration;
+        // Touch down short of the destination, then lose speed along the ledge.
+        const frames = Array.from({ length: 25 }, (_, i) => {
+          const t = i / 24;
           return {
+            offset: t * contact,
             transform: place({
-              x: from.x + (to.x - from.x) * t,
-              y: from.y + (to.y - from.y) * t - 4 * height * t * (1 - t),
+              x: from.x + (dx - skid) * t,
+              y: from.y + dy * t - 4 * height * t * (1 - t),
             }),
           };
         });
-        const duration = Math.min(530, 260 + distance * 0.43);
+        for (let i = 1; i <= 10; i++) {
+          const t = i / 10;
+          frames.push({
+            offset: contact + (1 - contact) * t,
+            transform: place({ x: to.x - skid * (1 - t) ** 2, y: to.y }),
+          });
+        }
         flight = buddy.animate(frames, { duration });
-        sprite.getAnimations().forEach((a) => a.cancel());
         sprite.animate(
           [
             { transform: "scale(1)" },
-            { transform: "scale(.91,1.09)", offset: 0.18 },
-            { transform: "scale(1)", offset: 0.8 },
-            { transform: "scale(1.13,.79)", offset: 0.9 },
+            { transform: "scale(.94,1.08)", offset: contact * 0.3 },
+            { transform: "scale(1)", offset: contact * 0.92 },
+            { transform: "scale(1.14,.78)", offset: contact },
+            {
+              transform: "skewX(" + direction * 12 + "deg) scale(1.04,.94)",
+              offset: contact + (1 - contact) * 0.42,
+            },
             { transform: "scale(1)" },
           ],
-          { duration: duration + 90 },
+          { duration },
         );
         buddy
-          .querySelector(".eyes")!
-          .animate([{ opacity: 1 }, { opacity: 0 }, { opacity: 1 }], {
-            delay: duration,
-            duration: 145,
+          .querySelector(".arms")!
+          .animate([{ transform: "scaleY(-1)" }, { transform: "scaleY(-1)" }], {
+            duration: air,
           });
+        if (Math.abs(skid) > 12) {
+          buddy.querySelectorAll(".dust").forEach((dot, i) => {
+            const start = -direction * 12;
+            const end = -direction * Math.min(Math.abs(dx) * 0.32, 28 + i * 11);
+            dot.animate(
+              [
+                { opacity: 0.85, transform: "translate(" + start + "px,0)" },
+                {
+                  opacity: 0,
+                  transform:
+                    "translate(" + end + "px," + (-5 - i * 5) + "px) scale(.5)",
+                },
+              ],
+              { delay: air + i * 42, duration: 260 },
+            );
+          });
+        }
+        buddy
+          .querySelector(".eyes")!
+          .animate(
+            [
+              { transform: "scaleY(1)" },
+              { transform: "scaleY(.18)" },
+              { transform: "scaleY(1)" },
+            ],
+            { delay: air + 50, duration: 125 },
+          );
       }
       current = index;
     }
@@ -69,8 +117,9 @@ export default function Sprout() {
       const end =
         scrollY + innerHeight >= document.documentElement.scrollHeight - 15;
       let i = 0;
+      if (scrollY > 48 && work) i = 1;
       if (scrollY > 48)
-        for (let n = 1; n < stops.length; n++) {
+        for (let n = work ? 2 : 1; n < stops.length; n++) {
           if (middle > (stops[n - 1].y + stops[n].y) / 2) i = n;
         }
       jump(end && scrollY > 48 ? stops.length - 1 : i, immediate);
@@ -86,7 +135,7 @@ export default function Sprout() {
       };
       stops = [];
       if (work) {
-        const narrow = box.width < 680;
+        const narrow = innerWidth <= 740;
         stops.push(point(work, narrow ? 0.94 : 0.435, true));
         const rows = [
           ...new Set(
@@ -97,15 +146,13 @@ export default function Sprout() {
           ),
         ];
         // Hop along the project divider before dropping down to the next row.
-        if (!narrow)
-          stops.push({
-            ...stops[0],
-            x: box.width * 0.56,
-            y: rows[0] - box.top,
-          });
+        stops.push({
+          x: narrow ? 21 : box.width - 24,
+          y: rows[0] - box.top,
+        });
         rows.slice(1).forEach((y, i) =>
           stops.push({
-            x: box.width * (i % 2 ? 0.24 : 0.76),
+            x: (i % 2 === 0) !== narrow ? 24 : box.width - 24,
             y: y - box.top,
           }),
         );
@@ -132,10 +179,18 @@ export default function Sprout() {
   }, []);
   return (
     <div className="sprout" ref={ref} aria-hidden="true">
-      <svg viewBox="0 0 14 11" shapeRendering="crispEdges">
+      <span className="dust" />
+      <span className="dust" />
+      <span className="dust" />
+      <svg viewBox="-3 0 20 11" shapeRendering="crispEdges">
         <path
           fill="#44b6a5"
           d="M4 0H10V1H12V3H13V5H14V9H12V11H9V9H5V11H2V9H0V5H1V3H2V1H4Z"
+        />
+        <path
+          className="arms"
+          fill="#44b6a5"
+          d="M0 5H-2V6H-3V8H-1V7H0ZM14 5H16V6H17V8H15V7H14Z"
         />
         <path className="eyes" fill="#112e32" d="M3 4H5V7H3ZM9 4H11V7H9Z" />
       </svg>

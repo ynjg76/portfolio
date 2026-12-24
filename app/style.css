@@ -797,9 +797,9 @@ footer small {
   position: absolute;
   top: 0;
   left: 0;
-  width: 28px;
+  width: 40px;
   height: 22px;
-  margin: -22px 0 0 -14px;
+  margin: -22px 0 0 -20px;
   pointer-events: none;
   z-index: 2;
 }
@@ -810,9 +810,9 @@ footer small {
 }
 @media (max-width: 960px) {
   .sprout {
-    width: 22px;
+    width: 30px;
     height: 17px;
-    margin: -17px 0 0 -11px;
+    margin: -17px 0 0 -15px;
   }
 }
 .study .prose section {
@@ -822,4 +822,18 @@ footer small {
   .sprout {
     display: none;
   }
+}
+
+.sprout .arms,
+.sprout .eyes {
+  transform-origin: center;
+}
+.sprout .dust {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  background: var(--soft);
+  opacity: 0;
 }

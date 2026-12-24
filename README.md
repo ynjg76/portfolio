@@ -1,5 +1,9 @@
 # Yoon Jang
 
+Yoon Jang’s portfolio of robotics, computer vision, and AI research projects.
+
+[View the portfolio](https://ynjg76.github.io/portfolio/)
+
 A statically generated Next.js portfolio. The homepage and case studies use short illustrations without playback controls. They start in view, pause off screen and finish on a still frame. The wheel uses Three.js on desktop and a static render on narrow screens. Reduced motion keeps the figures still.
 
 ## Run locally
