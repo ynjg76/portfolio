@@ -13,17 +13,22 @@ try {
       });
       await page.goto(process.env.TEST_URL || "http://127.0.0.1:3100/");
       const buddy = page.locator(".sprout");
-      const logo = page.locator(".brand");
-      assert.equal((await logo.innerText()).trim(), "");
-      assert.equal(await logo.locator("svg").count(), 1);
-      await page
-        .locator(".workHeading")
-        .evaluate((el) =>
-          window.scrollBy({
-            top: el.getBoundingClientRect().bottom - 240,
-            behavior: "instant",
-          }),
-        );
+      assert.equal(
+        await page.locator("header .brand, header > .bar > a").count(),
+        0,
+      );
+      const first = page.locator(width <= 820 ? ".menu" : "nav");
+      const bar = await page.locator(".bar").boundingBox();
+      assert.ok(Math.abs((await first.boundingBox()).x - bar.x) < 2);
+      assert.ok(
+        (await page.locator(".theme").boundingBox()).x > bar.x + bar.width - 80,
+      );
+      await page.locator(".workHeading").evaluate((el) =>
+        window.scrollBy({
+          top: el.getBoundingClientRect().bottom - 240,
+          behavior: "instant",
+        }),
+      );
       await page.emulateMedia({ reducedMotion: "no-preference" });
       const walk = page.locator('.sprout[data-phase="walk"]');
       await walk.waitFor({ timeout: 5000 });
@@ -62,7 +67,7 @@ try {
       await buddy.waitFor({ state: "hidden" });
       console.log(
         width,
-        "logo, walking, down/up scroll jumps, landings and reduced motion passed",
+        "header spacing, walking, down/up scroll jumps, landings and reduced motion passed",
       );
     }),
   );

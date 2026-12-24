@@ -80,7 +80,6 @@ header {
 }
 .bar,
 nav,
-.brand,
 button,
 small {
   display: flex;
@@ -92,13 +91,6 @@ small {
 .compact header {
   height: 65px;
   margin-bottom: 20px;
-}
-.brand {
-  gap: 14px;
-  font-size: 18px;
-  font-weight: 700;
-  letter-spacing: -0.045em;
-  margin-right: auto;
 }
 nav {
   gap: clamp(18px, 2.5vw, 42px);
@@ -126,7 +118,7 @@ nav a:hover:after {
 .theme {
   border-left: 1px solid var(--line);
   padding-left: 26px;
-  margin-left: 28px;
+  margin-left: auto;
   height: 21px;
 }
 .dark .theme svg:first-child,
@@ -298,13 +290,6 @@ pre,
 }
 .compact header {
   border-color: var(--line);
-}
-.brand {
-  font-size: 17px;
-  gap: 10px;
-}
-.brand svg {
-  width: 30px;
 }
 h1,
 h2,
@@ -483,18 +468,9 @@ footer small {
   }
   .menu {
     display: flex;
-    order: 3;
-    margin-left: 22px;
   }
   .theme {
     border: none;
-  }
-  .brand {
-    font-size: 15px;
-    gap: 10px;
-  }
-  .brand svg {
-    width: 30px;
   }
   nav {
     display: grid;
