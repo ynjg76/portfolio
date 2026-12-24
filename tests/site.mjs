@@ -53,6 +53,11 @@ try {
     console.log(route, errors.length);
   }
   assert.equal(titles.size, routes.length);
+  assert.equal(await page.locator('main a[href^="mailto:"]').count(), 1);
+  assert.equal(
+    await page.locator('main a[href^="https://www.linkedin.com/in/"]').count(),
+    1,
+  );
   const button = (name) => page.getByRole("button", { name, exact: true });
   await button("Menu").click();
   await page.keyboard.press("Escape");
@@ -78,14 +83,33 @@ try {
       .evaluate((c) => getComputedStyle(c).opacity),
     "0",
   );
+  assert.equal(await page.locator(".showcase video[src]").count(), 0);
+  assert.equal(await page.locator(".showcase video").count(), 3);
+  assert.ok(
+    await page.evaluate(() => {
+      const rows = Array.from(
+        document.querySelectorAll(".showcase .entry"),
+        (e) => e.getBoundingClientRect(),
+      );
+      return rows.every((r, i) => i === 0 || r.top >= rows[i - 1].bottom - 1);
+    }),
+  );
   await page.emulateMedia({ reducedMotion: "no-preference" });
   for (const r of [routes[3], routes[4], routes[6]]) {
     await page.goto(origin + r);
     assert.equal(await page.locator("main button,main input").count(), 0);
-    const svg = page.locator(".lab svg");
-    const initial = await svg.innerHTML();
-    await page.waitForTimeout(1200);
-    assert.notEqual(initial, await svg.innerHTML());
+    const video = page.locator("main video.scene");
+    await video.scrollIntoViewIfNeeded();
+    await page.waitForFunction(
+      () => document.querySelector("main video.scene").currentTime > 0.15,
+      null,
+      { timeout: 9000 },
+    );
+    assert.ok(
+      await video.evaluate(
+        (el) => el.muted && !el.controls && el.videoWidth === 960,
+      ),
+    );
     if (out)
       await page.screenshot({
         path: out + "/" + r.split("/").pop() + "dark.png",

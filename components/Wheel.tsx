@@ -16,6 +16,15 @@ export default function Wheel({ url }: { url?: string }) {
         if (!entry.isIntersecting) return;
         observer.disconnect();
         if (!url && (innerWidth < 760 || motion.matches)) return;
+        if (
+          !window.WebGL2RenderingContext ||
+          !el.getContext("webgl2", {
+            alpha: true,
+            antialias: true,
+            preserveDrawingBuffer: true,
+          })
+        )
+          return;
         import("../lib/wheel")
           .then(({ mount }) => {
             if (dead) return;

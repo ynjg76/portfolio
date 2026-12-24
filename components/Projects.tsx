@@ -4,7 +4,7 @@ import { meta } from "../lib/meta";
 import { ReactNode } from "react";
 import { Feed } from "./Feed";
 import Wheel from "./Wheel";
-import { Orbit, Particles, Collision } from "./Demos";
+import { hasScene } from "../lib/scenes";
 import { Art } from "./Art";
 import { Comparison } from "./Comparison";
 import katex from "katex";
@@ -79,9 +79,6 @@ export function Figure({
   short?: string;
 }) {
   const figures: Record<string, ReactNode> = {
-    orbit: <Orbit />,
-    "collision-prediction": <Collision />,
-    "monte-carlo-localization": <Particles />,
     "odometry-wheel": <Wheel />,
     "embodied-ai": <Architecture />,
   };
@@ -98,9 +95,9 @@ export function Figure({
           ? short
           : slug === "embodied-ai"
             ? "Proposed architecture"
-            : slug === "odometry-wheel" || !figures[slug]
+            : !hasScene(slug)
               ? "Concept illustration · Not to scale"
-              : "Illustrative simulation · No experimental data"}
+              : "3D illustration · No experimental data"}
       </figcaption>
     </figure>
   );

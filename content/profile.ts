@@ -10,7 +10,11 @@ export const profile = {
     "Outside of research and engineering, I compete in debate, play tennis, and occasionally attempt recipes that probably should have stayed on the internet.",
   portrait: "",
   resume: "",
-  links: { GitHub: "", LinkedIn: "", Email: "" },
+  links: {
+    GitHub: "",
+    LinkedIn: "https://www.linkedin.com/in/yoon-jang-55639041b/",
+    Email: "mailto:yoon.tiger.jang@gmail.com",
+  },
   interests: [
     [
       "Embodied artificial intelligence",

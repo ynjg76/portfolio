@@ -24,7 +24,7 @@ export function Feed({
           ))}
         </div>
       )}
-      <div className="feed">
+      <div className={home ? "feed showcase" : "feed"}>
         {items
           .filter((p) => filter === "All" || p.fields.includes(filter))
           .map((p) => (
@@ -36,7 +36,13 @@ export function Feed({
                   <Art slug={p.slug} />
                 )}
               </div>
-              <div>
+              <div className="projectInfo">
+                {home && (
+                  <div className="projectField">
+                    {p.slug === "embodied-ai" ? "Proposed research" : p.area}{" "}
+                    <span>/</span> {p.fields[0]}
+                  </div>
+                )}
                 <h3>
                   {p.short} <span aria-hidden>↗</span>
                 </h3>

@@ -20,7 +20,9 @@ export default function Contact() {
           ([k, url]) =>
             url && (
               <p key={k}>
-                <a href={sitePath(url)}>{k} ↗</a>
+                <a className="contactLink" href={sitePath(url)}>
+                  {k === "Email" ? url.slice(7) : k} ↗
+                </a>
               </p>
             ),
         )

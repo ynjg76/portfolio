@@ -37,7 +37,7 @@ export class Filter {
     this.estimate = average(this.points);
     this.tick = 0;
   }
-  step(dx: number, dy: number, sigma: number, drift: number) {
+  step(dx: number, dy: number, sigma: number, drift: number, motionNoise = 3) {
     const next = inside({ x: this.robot.x + dx, y: this.robot.y + dy });
     dx = (next.x - this.robot.x) * (1 + drift);
     dy = (next.y - this.robot.y) * (1 + drift);
@@ -48,7 +48,10 @@ export class Filter {
       y: next.y + sigma * gaussian(),
     });
     const moved = this.points.map((p) =>
-      inside({ x: p.x + dx + 3 * gaussian(), y: p.y + dy + 3 * gaussian() }),
+      inside({
+        x: p.x + dx + motionNoise * gaussian(),
+        y: p.y + dy + motionNoise * gaussian(),
+      }),
     );
     const scores = moved.map(
       (p) =>
@@ -170,11 +173,11 @@ export class Traffic {
   }
 }
 export function turn(d: number) {
-  if (d <= 105) return { x: 340, y: 385 - d, a: 0 };
-  const a = Math.min((d - 105) / 60, Math.PI / 2);
+  if (d <= 127) return { x: 340, y: 385 - d, a: 0 };
+  const a = Math.min((d - 127) / 38, Math.PI / 2);
   return {
-    x: 400 - 60 * Math.cos(a) + Math.max(0, d - 105 - 30 * Math.PI),
-    y: 280 - 60 * Math.sin(a),
+    x: 378 - 38 * Math.cos(a) + Math.max(0, d - 127 - 19 * Math.PI),
+    y: 258 - 38 * Math.sin(a),
     a: a / radians,
   };
 }

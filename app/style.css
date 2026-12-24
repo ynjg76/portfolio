@@ -239,14 +239,6 @@ video {
 .study .drawing {
   max-width: none;
 }
-.lab {
-  max-width: 740px;
-  margin: auto;
-}
-.lab svg {
-  display: block;
-  width: 100%;
-}
 .next {
   display: flex;
   justify-content: space-between;
@@ -794,7 +786,8 @@ footer small {
 }
 .sprout {
   visibility: hidden;
-  position: absolute;
+  position: fixed;
+  fill: #a4dd25;
   top: 0;
   left: 0;
   width: 40px;
@@ -828,12 +821,134 @@ footer small {
 .sprout .eyes {
   transform-origin: center;
 }
+
+.sprout .grip,
+.sprout[data-phase="slide"] .normal {
+  display: none;
+}
+.sprout[data-phase="slide"] .grip {
+  display: block;
+}
+.sprout[data-phase="slide"] .eyes {
+  transform: translate(2px, -1px);
+}
+.sprout:is([data-phase="leap"], [data-phase="return"]) .arms {
+  transform: scaleY(-1);
+}
 .sprout .dust {
   position: absolute;
-  bottom: 0;
-  left: 50%;
+  bottom: 100%;
+  right: 0;
   width: 4px;
   height: 4px;
-  background: var(--soft);
+  background: #90bd2a;
   opacity: 0;
+}
+.sprout[data-phase="slide"] .dust {
+  animation: flit 0.39s steps(6) infinite;
+}
+.sprout .dust:nth-child(2) {
+  right: 6px;
+  animation-delay: -0.14s;
+}
+.sprout .dust:nth-child(3) {
+  right: 3px;
+  animation-delay: -0.28s;
+}
+@keyframes flit {
+  from {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-7px, -22px) scale(0.45);
+  }
+}
+.contactLink {
+  overflow-wrap: anywhere;
+}
+.scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 8/5;
+  pointer-events: none;
+}
+.feed .thumb:has(.scene) {
+  aspect-ratio: 8/5;
+}
+.feed .thumb .scene {
+  object-fit: cover;
+  height: 100%;
+}
+#work .workHeading {
+  margin-bottom: 0;
+}
+.showcase {
+  display: block;
+}
+.showcase .entry {
+  display: grid;
+  grid-template-columns: 53% minmax(0, 1fr);
+  gap: 5%;
+  padding: 36px 0;
+  border-bottom: 1px solid var(--line);
+  margin: 0;
+}
+.showcase .entry .thumb {
+  margin: 0;
+  aspect-ratio: 8/5;
+}
+.showcase .projectInfo {
+  min-width: 0;
+}
+.showcase h3 {
+  font-size: clamp(19px, 2.1vw, 26px);
+  line-height: 1.23;
+  margin: 0 0 12px;
+  gap: 8px;
+}
+.showcase h3 span {
+  font-size: 18px;
+}
+.projectField {
+  font-size: 12px;
+  color: var(--blue);
+  margin-bottom: 18px;
+  text-transform: capitalize;
+}
+.projectField span {
+  color: var(--rust);
+}
+.showcase p {
+  font-size: 15px;
+  max-width: 39ch;
+}
+@media (max-width: 1000px) {
+  footer .wrap > div:nth-child(2) {
+    max-width: 430px;
+    justify-content: flex-start;
+    gap: 12px 18px;
+  }
+}
+@media (max-width: 740px) {
+  .showcase .entry {
+    display: block;
+    padding: 30px 0 36px;
+  }
+  .showcase .entry .thumb {
+    margin: 0 0 16px;
+  }
+  .showcase h3 {
+    font-size: 18px;
+    margin-bottom: 7px;
+  }
+  .showcase p {
+    font-size: 14px;
+  }
+  .projectField {
+    margin-bottom: 6px;
+    font-size: 11px;
+  }
 }

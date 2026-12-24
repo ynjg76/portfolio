@@ -97,7 +97,7 @@ export const projects: Project[] = [
       ],
       [
         "What the walls tell us",
-        "The browser model assumes a known heading and ranges to two walls. Each particle predicts those ranges from its own position. The difference between the predicted and observed ranges is the residual. A Gaussian measurement model gives a larger weight to smaller residuals.",
+        "The illustrated model assumes a known heading and ranges to two walls. Each particle predicts those ranges from its own position. The difference between the predicted and observed ranges is the residual. A Gaussian measurement model gives a larger weight to smaller residuals.",
         "When the uncertainty σ is small, even a modest mismatch sharply reduces a weight. If the sensor is noisier than the model assumes, useful hypotheses can disappear in one update.",
       ],
       [
@@ -106,11 +106,11 @@ export const projects: Project[] = [
       ],
       [
         "When certainty is misleading",
-        "A tight cluster measures agreement among the surviving particles. It can be completely wrong. If someone picks up the robot and sets it down elsewhere, the old estimate can persist even as the readings change. The browser model injects a few fresh guesses to allow recovery. In a symmetrical field, two locations can produce similar measurements for much longer.",
+        "A tight cluster measures agreement among the surviving particles. It can be completely wrong. If someone picks up the robot and sets it down elsewhere, the old estimate can persist even as the readings change. The illustrated model injects a few fresh guesses to allow recovery. In a symmetrical field, two locations can produce similar measurements for much longer.",
       ],
       [
         "Fitting a control loop",
-        "For a fixed sensor set, twice as many particles means roughly twice as many measurement predictions. On embedded hardware I care about the age of the estimate when the drive controller reads it. A sensible test compares position error and update time across particle counts on the same route. The browser example is a separate teaching implementation.",
+        "For a fixed sensor set, twice as many particles means roughly twice as many measurement predictions. On embedded hardware I care about the age of the estimate when the drive controller reads it. A sensible test compares position error and update time across particle counts on the same route. The animation is a separate teaching implementation.",
       ],
     ],
   },
