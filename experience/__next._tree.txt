@@ -1,4 +1,4 @@
-:HL["/portfolio/_next/static/css/79a5109d6318c6a5.css","style"]
+:HL["/portfolio/_next/static/css/2bed5b98516e6ff1.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"experience","h":96,"c":"$Q2"}]]
-0:{"b":"JrLdy-kJgOuK7jGCRaQ1T","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"x1qgOddNY6SXTjTRofP1d","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
