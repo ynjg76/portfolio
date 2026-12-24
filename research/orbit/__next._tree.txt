@@ -1,6 +1,6 @@
-:HL["/portfolio/_next/static/css/0d5035d290cf8c62.css","style"]
+:HL["/portfolio/_next/static/css/a09cf4309258ecd3.css","style"]
 :HL["/portfolio/_next/static/css/801a9591d3600f47.css","style"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"orbit","s":[]},"h":96,"c":"$Q3"}]]
-1:[["children",{"s":{"n":"area","t":"d","k":"research","s":["_not-found","_global-error","about","contact","engineering","experience","icon.svg","research","robots.txt","sitemap.xml","writing"]},"h":96,"c":"$Q2"}]]
-0:{"b":"1yYz0NEW75qkq1ltRe7k-","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+1:[["children",{"s":{"n":"area","t":"d","k":"research","s":["_not-found","_global-error","about","contact","engineering","experience","icon.svg","research","robots.txt","sitemap.xml"]},"h":96,"c":"$Q2"}]]
+0:{"b":"CDu9Twfhcfl98i_EtuvVs","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
